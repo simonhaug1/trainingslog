@@ -35,6 +35,12 @@ Im laufenden Training lassen sich Karten über **Reihenfolge** am Griff ziehen o
 
 Einträge lassen sich im Verlauf und in der Übungsansicht bearbeiten. Eine Datumsänderung gilt für die ganze Einheit. Die Notiz gehört zur Übung in dieser Einheit. Bilder in der Übungsansicht wechseln oder entfernen. Die Piktogramme sind offline verfügbar.
 
+## Verlauf und Geräte
+
+Im Verlauf zeigt die Übungsauswahl die letzten zehn Einheiten und die Veränderung gegenüber der vorherigen Einheit. Für Langhantel und Kettlebell zählt das höchste eingetragene Gewicht. Bei Kurzhanteln wird das Gewicht pro Hantel gespeichert und für den Vergleich verdoppelt. Auch der CSV-Export enthält weiterhin das Gewicht pro Hantel.
+
+Bei «Anderes» werden nur Sätze und Wiederholungen eingegeben. Für die Kurve zählt die höchste Wiederholungszahl eines Satzes, bei Bereichen das obere Ende. Alte Gewichtsangaben bleiben in der Historie und im Backup erhalten.
+
 ## Versionen
 
 Bei Releases die Versionsnummer in `meta[name="app-version"]` in `index.html` und im Cache-Namen in `sw.js` gemeinsam erhöhen. Die manuelle Prüfung in den Einstellungen vergleicht die lokale Version mit der veröffentlichten HTML-Datei.
