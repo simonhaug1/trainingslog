@@ -1,6 +1,6 @@
 /* Local-only PWA shell. Never caches training records or CSV backups. */
 const PREFIX = 'trainingslog-shell-v1:' + self.registration.scope;
-const CACHE = PREFIX + ':2026-12-26-4';
+const CACHE = PREFIX + ':1.2.0';
 const INDEX = new URL('index.html', self.registration.scope).href;
 const ROOT = self.registration.scope;
 const CORE = ['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'].map(path=>new URL(path,ROOT).href);
@@ -24,7 +24,7 @@ async function navigation(request){
   const abort=new AbortController();
   const timer=setTimeout(()=>abort.abort(),4000);
   try{
-    const response=await fetch(request,{signal:abort.signal});
+    const response=await fetch(request,{signal:abort.signal,cache:'no-cache'});
     if(!response.ok)throw new Error('Navigation unavailable');
     const type=response.headers.get('content-type')||'';
     if(type.includes('text/html')){try{await cache.put(INDEX,response.clone())}catch{}}

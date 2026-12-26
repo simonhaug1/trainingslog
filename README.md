@@ -23,6 +23,22 @@ Statische, mobile Web-App. Kein Servercode, keine Datenbank, keine Anmeldung ode
 
 Bei einer neuen Version die Dateien direkt ersetzen und auf dieselbe Branch pushen. URL und LocalStorage-Schlüssel beibehalten. Bei Änderungen an gecachten Ressourcen zusätzlich den `CACHE`-Versionssuffix in `sw.js` erhöhen. Die Web-App lädt die HTML-Version bei Online-Navigation aktuell; kein erzwungener Reload während eines Trainings. Die Daten bleiben auf demselben Browser/Profil/Gerät und derselben Adresse gespeichert. Geräte synchronisieren sich nicht miteinander. CSV regelmässig exportieren und sicher aufbewahren; beim Löschen der Browserdaten oder der Web-App können Daten verloren gehen. CSV umfasst abgeschlossene Trainings/Einzeleinträge, nicht ein noch aktives Training oder unbenutzte Übungen.
 
+## Backup und Wiederherstellung
+
+Unter **Einstellungen → Vollständiges Backup** die JSON-Datei herunterladen und ausserhalb der App aufbewahren. Sie enthält auch laufende Trainings, Vorlagen, Gerätevarianten, Notizen und die Bildauswahl. Ein Import ersetzt nach Bestätigung die lokalen Daten. Vorher den aktuellen Stand sichern. CSV ergänzt dagegen abgeschlossene Einträge anhand der Satz-IDs. Bereits vorhandene Sätze werden beim CSV-Import nicht überschrieben.
+
+Die Erinnerung erscheint in der App nach einem Kalendermonat ab dem ersten Start dieser Funktion oder dem letzten JSON-Export. Die App kann den Start eines Downloads erkennen, aber nicht, ob die Datei anschliessend aufbewahrt wurde.
+
+## Training
+
+Im laufenden Training lassen sich Karten über **Reihenfolge** am Griff ziehen oder mit den Pfeilen versetzen. **Als Vorlage speichern** übernimmt die aktuelle Übungsreihenfolge. Das geht auch im aufgeklappten Verlauf. Beim Start einer Vorlage werden die letzten Satzwerte der jeweiligen Übung vorgeschlagen.
+
+Einträge lassen sich im Verlauf und in der Übungsansicht bearbeiten. Eine Datumsänderung gilt für die ganze Einheit. Die Notiz gehört zur Übung in dieser Einheit. Bilder in der Übungsansicht wechseln oder entfernen. Die Piktogramme sind offline verfügbar.
+
+## Versionen
+
+Bei Releases die Versionsnummer in `meta[name="app-version"]` in `index.html` und im Cache-Namen in `sw.js` gemeinsam erhöhen. Die manuelle Prüfung in den Einstellungen vergleicht die lokale Version mit der veröffentlichten HTML-Datei.
+
 ## Lokale Entwicklung
 
 Für die PWA einen HTTP-Entwicklungsserver auf `localhost` verwenden, nicht `file://`. Die Offline-Funktion benötigt HTTPS (oder localhost bei der Entwicklung). Ein Handy im lokalen Netzwerk braucht für die PWA ebenfalls HTTPS.
