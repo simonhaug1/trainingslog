@@ -1,0 +1,30 @@
+# Trainingslog — Progressive Web App
+
+Statische, mobile Web-App. Kein Servercode, keine Datenbank, keine Anmeldung oder externe Bibliotheken. Die Trainingsdaten werden im lokalen Speicher des Browsers gespeichert. Sie werden nicht an GitHub oder einen anderen Server gesendet.
+
+## GitHub Pages veröffentlichen
+
+1. ZIP entpacken. Die Dateien direkt im Wurzelordner eines neuen GitHub-Repositories ablegen (inkl. `icons/`, `.nojekyll`, `manifest.webmanifest`, `sw.js` und `index.html`). Bei GitHub Free muss das Repository für Pages öffentlich sein.
+2. Im Repository **Settings → Pages** öffnen.
+3. **Build and deployment → Source → Deploy from a branch** auswählen.
+4. Branch `main`, Ordner `/ (root)` wählen und speichern.
+5. Nach dem Deployment die HTTPS-Adresse öffnen, z. B. `https://BENUTZERNAME.github.io/trainingslog/`.
+
+**Datenschutz:** Nur den Inhalt dieses ZIP ins Repository laden. Private CSV-Trainingsdaten niemals mit hochladen oder committen. In der öffentlichen App befinden sich keine persönlichen Einträge. Die CSV wird auf dem Gerät importiert.
+
+## Auf dem Smartphone
+
+- iPhone: in Safari öffnen, Teilen → Zum Home-Bildschirm → Als Web-App öffnen (falls angezeigt).
+- Android: in Chrome öffnen, Browser-Menü → App installieren oder Zum Startbildschirm hinzufügen.
+- Anschliessend die Web-App über das neue Symbol starten. Unter **Einstellungen → CSV importieren** eine private CSV auswählen. Falls bereits Trainings in der alten HTML-Version hinzugekommen sind, diese zuerst dort exportieren und dann die aktuelle CSV importieren.
+- Unter Einstellungen prüfen, ob «Offline bereit» angezeigt wird. Danach funktioniert der App-Kern auch ohne Internet, solange der Browser den lokalen Speicher und Cache behält.
+
+## Updates und Backups
+
+Bei einer neuen Version die Dateien direkt ersetzen und auf dieselbe Branch pushen. URL und LocalStorage-Schlüssel beibehalten. Bei Änderungen an gecachten Ressourcen zusätzlich den `CACHE`-Versionssuffix in `sw.js` erhöhen. Die Web-App lädt die HTML-Version bei Online-Navigation aktuell; kein erzwungener Reload während eines Trainings. Die Daten bleiben auf demselben Browser/Profil/Gerät und derselben Adresse gespeichert. Geräte synchronisieren sich nicht miteinander. CSV regelmässig exportieren und sicher aufbewahren; beim Löschen der Browserdaten oder der Web-App können Daten verloren gehen. CSV umfasst abgeschlossene Trainings/Einzeleinträge, nicht ein noch aktives Training oder unbenutzte Übungen.
+
+## Lokale Entwicklung
+
+Für die PWA einen HTTP-Entwicklungsserver auf `localhost` verwenden, nicht `file://`. Die Offline-Funktion benötigt HTTPS (oder localhost bei der Entwicklung). Ein Handy im lokalen Netzwerk braucht für die PWA ebenfalls HTTPS.
+
+Weitere Hinweise: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
