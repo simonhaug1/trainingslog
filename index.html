@@ -96,7 +96,17 @@ textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);color:i
 .stat,.historyline strong,.record>div{overflow-wrap:anywhere}
 @media(max-width:420px){.stat strong{font-size:18px}.record{flex-wrap:wrap;gap:8px}}
 .main{min-width:0}
-.sheet-help{display:block;margin-bottom:10px}
+.session .icon-btn,.modal .icon-btn{min-width:44px}
+.log-scroll+.settings{max-width:none}
+.settings>h2{margin:20px 0 10px}
+.history-help[aria-expanded=true]{color:var(--lime)}
+.history-heading{display:flex;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.history-heading h1{font-size:clamp(20px,calc(10vw - 12px),40px)}
+.history-heading button{min-height:44px;background:transparent;color:var(--muted)}
+.history-help{width:44px;display:grid;place-items:center}
+.history-fav{margin-left:auto;font-size:13px;font-weight:600;padding:0 10px;border-radius:12px;border:1px solid var(--line)}
+.history-fav[aria-pressed=true]{background:var(--soft);color:var(--lime);border-color:var(--edge)}
+#historyHelp{display:block;margin-bottom:12px}
 .log-scroll{overflow:auto;max-height:66vh;max-height:66dvh;isolation:isolate;border:1px solid var(--line);border-radius:14px;margin-bottom:20px}
 .log-grid{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums;--first:clamp(106px,30vw,165px)}
 .log-grid th,.log-grid td{padding:0;text-align:center;min-width:88px;background:var(--panel);font-size:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -150,7 +160,11 @@ textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);color:i
 .plan-link{width:100%;text-align:left;min-height:64px;background:none;padding:12px 0;border-top:1px solid var(--line);margin-top:10px}
 .plan-link span:first-child{min-width:0;overflow-wrap:anywhere}
 .plan-link .pr,.cycle-title .tag{flex:none;font-size:13px}
-.cycle-title select{font-weight:700;flex:1}
+.plan-exercise{display:flex;align-items:center;justify-content:space-between;gap:6px;position:relative;flex:1;min-width:0;overflow-wrap:anywhere;min-height:46px;margin:4px 0;padding:8px 11px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--text);font-size:16px;font-weight:700;line-height:1.3}
+.plan-exercise::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 4px 0;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.plan-exercise select{position:absolute;inset:0;height:100%;margin:0;opacity:0;cursor:pointer}
+.plan-exercise:has(:focus-visible),select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:370px){.plan-exercise{font-size:15px}.plan-exercise .equipment{display:block;white-space:normal}}
 .cycle-progress{display:flex;gap:4px;margin:14px 0}
 .cycle-progress i{flex:1;background:var(--track);height:5px;border-radius:4px}
 .cycle-progress .done{background:var(--lime)}
@@ -190,7 +204,7 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px so
 .lift .remove,.weight-control button,.edit-set .icon-btn,.order-row button,.grip{min-height:44px;min-width:44px}
 .edit-set{grid-template-columns:22px minmax(91px,1.4fr) minmax(49px,1fr) 44px}
 .weight-control .sum{color:var(--secondaryText)}
-.lift .set-row small,.equipment,.set-block small,.rep-picker select{font-size:13px}
+.lift .set-row small,.equipment,.set-block small{font-size:13px}
 .rep-picker select,.lift input{font-size:16px}
 .lift .set-actions .full{min-height:46px}
 .done-set .weight-control button{color:var(--secondaryText)}
@@ -244,9 +258,12 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px so
   .historyline strong{overflow-wrap:anywhere}
 }
 @media(max-width:370px){
-  .lift .set-row{grid-template-columns:20px minmax(91px,1fr) minmax(49px,.8fr) 44px 44px;gap:3px}
+  .lift .set-row{grid-template-columns:24px minmax(91px,1fr) minmax(49px,.65fr) 44px 44px;gap:3px}
   .lift .check{width:44px}
   .lift .set-row.head{font-size:11px}
+  .lift .set-row.head span:first-child{white-space:nowrap}
+  .lift .weight-control .sum{font-size:12px;text-wrap:balance}
+  .lift .rep-picker select{padding-inline:2px}
   .edit-set{gap:4px}
   .order-row{gap:3px}
 }
@@ -436,12 +453,11 @@ function historyTable(){
   }
   const list=state.exercises.filter(e=>!historyFavorites||e.favorite).sort(libraryOrder);
   const dates=[...days].filter(d=>!historyFavorites||list.some(e=>byId.get(e.id)?.has(d)));
-  if(!list.length)return historyFilters(list)+'<p>Halte im Verlauf einen Übungsnamen gedrückt, um ihn als Favorit zu markieren.</p>';
+  if(!list.length)return '<p>Noch keine Favoriten. Schalte den Filter aus und halte einen Übungsnamen gedrückt, um ihn anzuheften.</p>';
   const years=new Set(dates.map(d=>d.slice(0,4)));
   const cell=({session,entry},current=false)=>`<button class="${records.has(entry)?'record-cell':''}" onclick="editEntry('${session.id}','${entry.id}')" title="Eintrag bearbeiten">${records.has(entry)?'<small class="record-label">PR</small>':''}${compactSets(entry.id,entry.sets)}${current?'<small>'+deltaMark(ex(entry.id))+' '+fmt(session.date).slice(0,years.size>1?10:6)+'</small>':''}</button>`;
-  return historyFilters(list)+`<small class="sheet-help">${years.size===1?dates[0].slice(0,4)+" · ":""}Für Favoriten Übungsnamen gedrückt halten. Werte antippen zum Bearbeiten.</small>
-    <div class="log-scroll" id="historyTable"><table class="log-grid" aria-label="Trainingswerte nach Datum">
-    <thead><tr><th>Übung</th><th>Aktuell</th>${dates.map(d=>`<th>${years.size>1?fmt(d):fmt(d).slice(0,6)}</th>`).join('')}</tr></thead>
+  return `    <div class="log-scroll" id="historyTable"><table class="log-grid" aria-label="Trainingswerte nach Datum">
+    <thead><tr><th>Übung${years.size===1?" · "+dates[0].slice(0,4):""}</th><th>Aktuell</th>${dates.map(d=>`<th>${years.size>1?fmt(d):fmt(d).slice(0,6)}</th>`).join('')}</tr></thead>
     <tbody>${list.map(e=>{
       const entries=byId.get(e.id),latest=entries?.values().next().value?.[0];
       return `<tr class="${e.favorite?'pinned':''}"><th scope="row">
@@ -457,10 +473,12 @@ function showTrend(id){
 }
 function pinExercise(id){
   const e=ex(id),box=document.getElementById('historyTable');
-  const left=box?.scrollLeft||0;
+  const left=box?.scrollLeft||0,top=box?.scrollTop||0;
   e.favorite=!e.favorite;
   save();render();
-  if(box)document.getElementById('historyTable').scrollLeft=left;
+  const table=document.getElementById('historyTable');
+  if(table){table.scrollLeft=left;table.scrollTop=top}
+  if(box&&!table)document.querySelector('.history-fav')?.focus({preventScroll:true});
   toast(e.favorite?'Als Favorit markiert':'Aus Favoriten entfernt');
 }
 function setupHistoryTable(){
@@ -703,7 +721,7 @@ if(!a)return top+nextTraining()+`<section class="card today-start start-action">
 }
 function cancelWorkout(){if(confirm('Aktuelles, noch nicht abgeschlossenes Training verwerfen?')){state.active=null;focus='';save();render()}}
 function exercises(){if(detail){const e=ex(detail);return `<button class="secondary back" onclick="detail='';render()">‹ Alle Übungen</button>`+head(e.name,'Übung',`<button class="primary quick-entry" onclick="directEntry('${e.id}')">+ Wert eintragen</button>`,e.equipment)+`<div class="layout"><div><button class="link-btn favorite-link" onclick="pinExercise('${e.id}')">${e.favorite?'Aus Favoriten entfernen':'Als Favorit markieren'}</button><div class="image-choice">${picture(pictureIndex(e))}<button class="secondary" onclick="changePicture('${e.id}')">Bild auswählen oder ändern</button></div><section class="card">${exerciseStats(e.id)}</section><section class="card"><h2>Entwicklung</h2>${chart(e.id,true)}</section><section class="card"><h2>Einträge <small>· Sätze × Wdh.</small></h2>${historyLines(e.id,Infinity)}</section></div></div>`}return head('Meine Übungen','Übungsbibliothek',`<button class="secondary" onclick="newExercise()">+ Übung</button>`)+demoBanner()+`<div class="search"><input id="exerciseSearch" type="search" placeholder="Übung suchen" value="${esc(query)}" oninput="query=this.value;renderLibrary()"></div>${exerciseFilters()}<div class="between section-title"><h2>Alle Übungen</h2><span class="muted" id="exerciseCount"></span></div><div class="library-grid" id="exerciseGrid"></div>`}function renderLibrary(){let list=state.exercises.filter(e=>(!favoriteOnly||e.favorite)&&(!deviceFilter||deviceFilter===e.equipment)&&matchesExercise(e,query)).sort((a,b)=>favoriteOrder(a,b)||Number(!!last(b.id))-Number(!!last(a.id))||a.name.localeCompare(b.name,'de'));let grid=document.getElementById('exerciseGrid');if(!grid)return;exerciseCount.textContent=list.length+' Übungen';grid.innerHTML=list.map(e=>{return `<article class="exercise-card ${e.favorite?'favorite':''}"><button class="exercise-card-main" onclick="openDetail('${e.id}')"><div class="row">${picture(pictureIndex(e))}<div class="exercise-text"><strong>${exerciseLabel(e)}</strong></div><span class="muted">›</span></div>${exerciseStats(e.id)}</button><button class="secondary" onclick="directEntry('${e.id}')">+ Wert eintragen</button></article>`}).join('')||'<div class="empty">Keine passenden Übungen gefunden.</div>'}
-function sorted(){return [...state.sessions].reverse().sort((a,b)=>b.date.localeCompare(a.date))}function repeat(id){const s=state.sessions.find(s=>s.id===id);if(!s)return;if(state.active&&!confirm('Aktuelles Training durch diese Vorlage ersetzen?'))return;state.active={...newSession(),exercises:s.exercises.map(e=>({id:e.id,sets:e.sets.map(x=>({id:uid(),kg:repsOnly(e.id)?0:x.kg,reps:Number.isInteger(Number(x.reps))?x.reps:'',target:typeof x.reps==='string'&&x.reps.includes('–')?x.reps:'',done:false}))}))};focus=state.active.exercises[0]?.id;save();go('training')}function repeatLast(){if(sorted()[0])repeat(sorted()[0].id)}function toggleHistory(id){expanded.has(id)?expanded.delete(id):expanded.add(id);render()}function deleteSession(id){if(confirm('Dieses Training endgültig löschen?')){state.sessions=state.sessions.filter(s=>s.id!==id);save();render();toast('Training gelöscht')}}function history(){return head('Trainingsverlauf','Abgeschlossene Einheiten')+demoBanner()+`${historyTable()}<div class="settings"><h2>Einheiten</h2>${sorted().map(s=>`<section class="card session"><div class="between"><div><small>${fmt(s.date)} ${s.demo?'· Demo':''}</small><h2>${s.kind==='single'?exerciseLabel(ex(s.exercises[0]?.id)):esc(s.name||'Training')}</h2><small>${s.kind==='single'?'Einzeleintrag':s.exercises.length+' Übungen'} · ${s.exercises.reduce((t,e)=>t+e.sets.length,0)} Sätze</small></div><button class="icon-btn" onclick="toggleHistory('${s.id}')" aria-label="Trainingsdetails">${expanded.has(s.id)?'−':'+'}</button></div>${expanded.has(s.id)?`<div class="session-details">${s.exercises.map(e=>`<div class="historyline"><span>${exerciseLabel(ex(e.id))}</span><div class="summary-values">${exerciseSummary(e.id,e.sets)}</div></div>${savedGoal(e)}${noteText(e)}<button class="link-btn" onclick="editEntry('${s.id}','${e.id}')">Eintrag bearbeiten</button>`).join('')}<button class="secondary full" onclick="saveTemplate(state.sessions.find(s=>s.id==='${s.id}'))">Als Vorlage speichern</button><button class="secondary full" onclick="repeat('${s.id}')">${s.kind==='single'?'Als Training übernehmen':'Training wiederholen'}</button><button class="link-btn" style="color:var(--danger)" onclick="deleteSession('${s.id}')">Training löschen</button></div>`:''}</section>`).join('')||'<section class="card empty"><strong>Noch keine Trainings</strong><p>Deine abgeschlossenen Einheiten werden hier gespeichert.</p><button class="primary" onclick="go(\'training\');start()">Training starten</button></section>'}</div>`}
+function sorted(){return [...state.sessions].reverse().sort((a,b)=>b.date.localeCompare(a.date))}function repeat(id){const s=state.sessions.find(s=>s.id===id);if(!s)return;if(state.active&&!confirm('Aktuelles Training durch diese Vorlage ersetzen?'))return;state.active={...newSession(),exercises:s.exercises.map(e=>({id:e.id,sets:e.sets.map(x=>({id:uid(),kg:repsOnly(e.id)?0:x.kg,reps:Number.isInteger(Number(x.reps))?x.reps:'',target:typeof x.reps==='string'&&x.reps.includes('–')?x.reps:'',done:false}))}))};focus=state.active.exercises[0]?.id;save();go('training')}function repeatLast(){if(sorted()[0])repeat(sorted()[0].id)}function toggleHistory(id){expanded.has(id)?expanded.delete(id):expanded.add(id);render()}function deleteSession(id){if(confirm('Dieses Training endgültig löschen?')){state.sessions=state.sessions.filter(s=>s.id!==id);save();render();toast('Training gelöscht')}}function history(){return historyHeader()+demoBanner()+`${historyTable()}<div class="settings"><h2>Einheiten</h2>${sorted().map(s=>`<section class="card session"><div class="between"><div><small>${fmt(s.date)} ${s.demo?'· Demo':''}</small><h2>${s.kind==='single'?exerciseLabel(ex(s.exercises[0]?.id)):esc(s.name||'Training')}</h2><small>${s.kind==='single'?'Einzeleintrag':s.exercises.length+' Übungen'} · ${s.exercises.reduce((t,e)=>t+e.sets.length,0)} Sätze</small></div><button class="icon-btn" onclick="toggleHistory('${s.id}')" aria-expanded="${expanded.has(s.id)}" aria-label="Trainingsdetails vom ${fmt(s.date)}">${expanded.has(s.id)?'−':'+'}</button></div>${expanded.has(s.id)?`<div class="session-details">${s.exercises.map(e=>`<div class="historyline"><span>${exerciseLabel(ex(e.id))}</span><div class="summary-values">${exerciseSummary(e.id,e.sets)}</div></div>${savedGoal(e)}${noteText(e)}<button class="link-btn" onclick="editEntry('${s.id}','${e.id}')">Eintrag bearbeiten</button>`).join('')}<button class="secondary full" onclick="saveTemplate(state.sessions.find(s=>s.id==='${s.id}'))">Als Vorlage speichern</button><button class="secondary full" onclick="repeat('${s.id}')">${s.kind==='single'?'Als Training übernehmen':'Training wiederholen'}</button><button class="link-btn" style="color:var(--danger)" onclick="deleteSession('${s.id}')">Training löschen</button></div>`:''}</section>`).join('')||'<section class="card empty"><strong>Noch keine Trainings</strong><p>Deine abgeschlossenen Einheiten werden hier gespeichert.</p><button class="primary" onclick="go(\'training\');start()">Training starten</button></section>'}</div>`}
 const barWeight=()=>state.barWeight??20;
 const increment=()=>state.increment??2.5;
 function preference(label,key,choices,value){
@@ -753,12 +771,14 @@ function exerciseFilters(){
   return `<div class="filters"><button class="secondary" aria-pressed="${favoriteOnly}" onclick="favoriteOnly=!favoriteOnly;this.setAttribute('aria-pressed',favoriteOnly);renderLibrary()">Favoriten</button>
   <select aria-label="Gerät filtern" onchange="deviceFilter=this.value;renderLibrary()"><option value="">Alle Geräte</option>${equipmentTypes.map(t=>`<option ${deviceFilter===t?'selected':''}>${t}</option>`).join('')}</select></div>`;
 }
-function historyFilters(list){
-  return `<div class="filters">
-    <button class="secondary" aria-pressed="${historyFavorites}" onclick="historyFavorites=!historyFavorites;render()">Nur Favoriten</button>
-    <select aria-label="Kurve auswählen" onchange="if(this.value)showTrend(this.value);this.value=''"><option value="">Kurve öffnen</option>
-    ${list.map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(e.equipment)}</option>`).join('')}</select>
-    </div>`;
+function historyHeader(){
+  return `<header class="history-heading"><h1>Trainingsverlauf</h1>
+    <button class="history-help" aria-label="Hinweise zum Verlauf" aria-expanded="false" aria-controls="historyHelp" onclick="const help=document.getElementById('historyHelp');help.hidden=!help.hidden;this.setAttribute('aria-expanded',!help.hidden)">
+      <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg>
+    </button>
+    <button class="history-fav" aria-label="Nur Favoriten" aria-pressed="${historyFavorites}" onclick="historyFavorites=!historyFavorites;render();document.querySelector('.history-fav').focus({preventScroll:true})">Favoriten</button>
+  </header>
+  <small hidden id="historyHelp">Tippe auf einen Übungsnamen für die Kurve. Halte ihn gedrückt, um die Übung als Favorit zu markieren oder zu entfernen. Tippe auf einen Wert, um ihn zu bearbeiten.</small>`;
 }
 function deltaMark(e){
   const [latest,previous]=logs(e.id);
@@ -1253,9 +1273,9 @@ function planPage(){
     ${head(p.name,systems[p.system].title,`<button class="link-btn" onclick="editPlan('${p.id}')">Bearbeiten</button>`)}
     <div class="day-pills">${daysOf(p).map(day=>`<button aria-pressed="${d===day}" onclick="selectPlanDay(${w},${day})">${dayName(day)}<small>${statusText[dayProgress(p,w,day).status]}</small></button>`).join('')}</div>
     <section class="card">
-      <div class="cycle-title"><select aria-label="Übung im Plan" onchange="planScreen.lift=Number(this.value);render()">
+      <div class="cycle-title"><div class="plan-exercise"><span aria-hidden="true">${exerciseLabel(ex(id))}</span><select aria-label="Übung im Plan" onchange="planScreen.lift=Number(this.value);render()">
         ${lifts.map((item,i)=>`<option value="${i}" ${i===planScreen.lift?'selected':''}>${esc(ex(item.id).name)} · ${esc(ex(item.id).equipment)}</option>`).join('')}
-      </select><span class="tag">Woche ${w+1} / ${p.weeks.length}</span></div>
+      </select></div><span class="tag">Woche ${w+1} / ${p.weeks.length}</span></div>
       <small>${repsOnly(id)?'Ohne Gewicht':`1RM ${num(l.rm)} kg${paired(id)?' je Hantel':''}${base==='TM'?' · TM '+num(l.rm*.9)+' kg':''} · Rundung ${num(l.step)} kg`}</small>
       <div class="cycle-progress">${statuses.map((status,i)=>`<i class="${status} ${i===w?'selected':''}"></i>`).join('')}</div>
       ${blocks.length===1&&!repsOnly(id)?`<div class="cycle-pair"><div class="stat"><small>${paired(id)?'Je Hantel':'Gesamtgewicht'}</small><strong>${num(first.kg)} kg</strong><small>${loadHint(id,first.kg)}</small></div>
