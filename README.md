@@ -25,17 +25,23 @@ Bei einer neuen Version die Dateien direkt ersetzen und auf dieselbe Branch push
 
 ## Backup und Wiederherstellung
 
-Unter **Einstellungen → Vollständiges Backup** die JSON-Datei herunterladen und ausserhalb der App aufbewahren. Sie enthält auch laufende Trainings, Vorlagen, Gerätevarianten, Notizen und die Bildauswahl. Ein Import ersetzt nach Bestätigung die lokalen Daten. Vorher den aktuellen Stand sichern. CSV ergänzt dagegen abgeschlossene Einträge anhand der Satz-IDs. Bereits vorhandene Sätze werden beim CSV-Import nicht überschrieben.
+Unter **Einstellungen → Backup erstellen → JSON** die JSON-Datei herunterladen und ausserhalb der App aufbewahren. Sie enthält auch laufende Trainings, Vorlagen, Gerätevarianten, Notizen und die Bildauswahl. Ein Import ersetzt nach Bestätigung die lokalen Daten. Vorher den aktuellen Stand sichern. CSV ergänzt dagegen abgeschlossene Einträge anhand der Satz-IDs. Bereits vorhandene Sätze werden beim CSV-Import nicht überschrieben.
 
 Die Erinnerung erscheint in der App nach einem Kalendermonat ab dem ersten Start dieser Funktion oder dem letzten JSON-Export. Die App kann den Start eines Downloads erkennen, aber nicht, ob die Datei anschliessend aufbewahrt wurde.
 
 ## Training
+
+Unter **Training → Meine Vorlagen → Neue Vorlage** Übungen in der gewünschten Reihenfolge auswählen und die Vorlage benennen. Dafür muss kein Training gestartet werden.
 
 Im laufenden Training lassen sich Karten über **Reihenfolge** am Griff ziehen oder mit den Pfeilen versetzen. **Als Vorlage speichern** übernimmt die aktuelle Übungsreihenfolge. Das geht auch im aufgeklappten Verlauf. Beim Start einer Vorlage werden die letzten Satzwerte der jeweiligen Übung vorgeschlagen.
 
 Einträge lassen sich im Verlauf und in der Übungsansicht bearbeiten. Eine Datumsänderung gilt für die ganze Einheit. Die Notiz gehört zur Übung in dieser Einheit. Bilder in der Übungsansicht wechseln oder entfernen. Die Piktogramme sind offline verfügbar.
 
 ## Verlauf und Geräte
+
+Im Verlauf bleiben Übung und aktueller Wert beim seitlichen Scrollen sichtbar. Langes Drücken auf einen Übungsnamen schaltet den Favoritenstatus um. Die markierten Übungen erscheinen oben mit einem grünen Strich. Antippen öffnet die Kurve mit einer weiteren Möglichkeit zum Markieren. Einzelne Werte lassen sich durch Antippen bearbeiten.
+
+Die Übungsübersicht und Details fassen aufeinanderfolgende identische Sätze als Gewicht mit (Sätze × Wiederholungen) zusammen. Bei Langhanteln ist das eingegebene Gewicht inklusive 20 kg Stange. Die zusätzliche Last je Seite entspricht der Hälfte des restlichen Gewichts.
 
 Im Verlauf zeigt die Übungsauswahl die letzten zehn Einheiten und die Veränderung gegenüber der vorherigen Einheit. Für Langhantel und Kettlebell zählt das höchste eingetragene Gewicht. Bei Kurzhanteln wird das Gewicht pro Hantel gespeichert und für den Vergleich verdoppelt. Auch der CSV-Export enthält weiterhin das Gewicht pro Hantel.
 
