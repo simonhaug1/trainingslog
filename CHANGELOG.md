@@ -4,6 +4,15 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.7.0 · 27. Dezember 2026
+
+- Helle oder dunkle Darstellung wählen oder dem Gerät folgen. Diagramme und Tabellen übernehmen den gewählten Modus.
+- Trainingstage A bis G und eine eigene Progression je Übung auswählen. Die Startseite zeigt die nächste offene Einheit.
+- Offene, teilweise absolvierte und abgeschlossene Einheiten unterscheiden. Fehlende Sätze nachholen oder Abweichungen bestätigen.
+- Den nächsten Satz hervorheben und gelöschte Sätze im laufenden Training fünf Sekunden lang zurückholen.
+- Favoriten in der Übungsauswahl bevorzugen, nach Geräten filtern und im Verlauf Trends vergleichen.
+- Stangengewicht und Gewichtsschritte einstellen. Bei Speicherproblemen erscheint eine Warnung mit JSON-Export.
+
 ## [1.6.0](https://github.com/simonhaug1/trainingslog/commit/00ff840) · 27. Dezember 2026
 
 - Mehrere Trainingspläne mit eigenen Übungen, Maximalgewichten und Rundungsschritten speichern.

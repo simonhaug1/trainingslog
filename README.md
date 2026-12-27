@@ -4,7 +4,7 @@
 <h1 align="center">Trainingslog</h1>
 <p align="center">Dein Trainingstagebuch für Krafttraining. Erfasse deine Sätze, plane die nächsten Wochen und vergleiche deine Fortschritte direkt auf dem Smartphone.</p>
 <p align="center">
-  <img alt="Version 1.6.0" src="https://img.shields.io/badge/Version-1.6.0-b7f46b?style=flat-square">
+  <img alt="Version 1.7.0" src="https://img.shields.io/badge/Version-1.7.0-b7f46b?style=flat-square">
   <img alt="Progressive Web App" src="https://img.shields.io/badge/PWA-installierbar-344239?style=flat-square">
   <img alt="Offline verfügbar" src="https://img.shields.io/badge/Offline-verfügbar-344239?style=flat-square">
 </p>
@@ -30,9 +30,9 @@ Du möchtest nur einen einzelnen Wert nachtragen? Öffne **Übungen → Wert ein
 
 ## Was die App dir abnimmt
 
-- **Gewichte berechnen.** Bei 80 kg Gesamtgewicht mit einer 20-kg-Langhantel zeigt die App 30 kg pro Seite an. Bei Kurzhanteln gibst du das Gewicht je Hantel ein und siehst zusätzlich die Summe. Für Kettlebells zählt das eingegebene Gewicht. Bei «Anderes» genügen Sätze und Wiederholungen.
+- **Gewichte berechnen.** Bei 80 kg Gesamtgewicht mit einer 20-kg-Langhantel zeigt die App 30 kg pro Seite an. Stangengewicht und Gewichtsschritte kannst du in den Einstellungen anpassen. Bei Kurzhanteln gibst du das Gewicht je Hantel ein und siehst zusätzlich die Summe. Für Kettlebells zählt das eingegebene Gewicht. Bei «Anderes» genügen Sätze und Wiederholungen.
 - **Einheiten wiederholen.** Unter **Training → Meine Vorlagen** speicherst du eine Übungsreihenfolge. Beim nächsten Start schlägt die App deine letzten Satzwerte vor.
-- **Fortschritte vergleichen.** Halte im Verlauf einen Übungsnamen gedrückt, um ihn oben anzuheften. Ein kurzer Tipp öffnet die Kurve. Tippe auf einen Wert, um Sätze zu bearbeiten oder einen Eintrag zu löschen.
+- **Fortschritte vergleichen.** Halte im Verlauf einen Übungsnamen gedrückt, um ihn oben anzuheften. Favoriten erscheinen auch bei der Übungsauswahl oben. Die Pfeile vergleichen den aktuellen Bestwert mit der vorherigen Einheit. Ein kurzer Tipp auf den Namen öffnet die Kurve. Tippe auf einen Wert, um Sätze zu bearbeiten oder einen Eintrag zu löschen.
 - **Rekorde erkennen.** Die Tabelle und die Kurve markieren neue Bestleistungen. Die Konfetti-Animation kannst du unter **Einstellungen → Rekorde feiern** ausschalten.
 
 ## Trainingspläne
@@ -46,7 +46,9 @@ Unter **Training → Meine Trainingspläne → Neuer Trainingsplan** kannst du m
 | [5/3/1 nach Jim Wendler](https://t-nation.com/t/5-3-1-how-to-build-pure-strength/281694) | Vier Wochen mit drei Hauptsätzen je Übung. Die Gewichte basieren auf 90 % des 1RM. |
 | Eigener Plan | Wochen, Sätze, Wiederholungen und Prozentwerte selbst festlegen |
 
-Eine Übung zählt für die Woche, sobald du mindestens einen Satz speicherst. Beim Fortsetzen lädt die App die offenen Übungen. Nach der letzten Woche kannst du einen neuen Zyklus mit angepassten Gewichten beginnen.
+Ordne jeder Übung einen oder mehrere Trainingstage von A bis G zu. Du kannst pro Übung ein anderes Trainingssystem wählen. Bestehende Pläne verwenden zunächst Tag A.
+
+Auf der Startseite siehst du die nächste offene Einheit. Beim Fortsetzen lädt die App nur die noch fehlenden Zielsätze. Wenn du bewusst vom Ziel abgewichen bist, kannst du das Ergebnis im Plan bestätigen. Dadurch können ältere Wochen mit weniger Sätzen als geplant zunächst als teilweise erledigt erscheinen. Nach der letzten Woche kannst du einen neuen Zyklus mit angepassten Gewichten beginnen.
 
 ## Auf dem Smartphone installieren
 
