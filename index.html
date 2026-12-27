@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.10.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
+<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.11.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
 <style>
 @font-face{font-family:Barlow;src:url('./fonts/barlow-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url('./fonts/barlow-600.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -166,7 +166,7 @@ textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);color:i
 .cycle-inputs{display:grid;grid-template-columns:26px 1fr 1fr 1.2fr 24px;align-items:center;text-align:center;gap:5px}
 .cycle-inputs input{padding:3px;text-align:center}
 .cycle-inputs input[type=checkbox]{accent-color:var(--accent);min-height:22px}
-.cycle-weeks .week-row{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.25fr;text-align:right;align-items:center;width:100%;background:none;font-size:13px;gap:4px;padding:7px;line-height:1.7;border-radius:9px}
+.cycle-weeks .week-row,.wizard .week-row{display:grid;grid-template-columns:1fr 1.4fr 1fr 1.25fr;text-align:right;align-items:center;width:100%;background:none;font-size:13px;gap:4px;padding:7px;line-height:1.7;border-radius:9px}
 .cycle-weeks button.week-row{min-height:46px}
 .week-row>:first-child{text-align:left}
 .week-row>:nth-child(2){text-align:center}
@@ -222,9 +222,6 @@ button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px so
 .day-pills{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
 .day-pills button{min-height:44px;min-width:44px;padding:7px 12px;border-radius:10px;background:var(--panel2)}
 .day-pills button small{color:inherit}
-.day-checks{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
-.day-checks label{display:flex;align-items:center;gap:5px;margin:0;min-height:44px;font-size:14px;color:var(--text);padding:0 9px;background:var(--panel2);border-radius:9px}
-.day-checks input{width:19px;min-height:20px;accent-color:var(--accent)}
 .cycle .partial,.partial{color:var(--amber)}
 .cycle-progress .partial{background:var(--pending)}
 .goal-comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:7px 0}
@@ -424,6 +421,62 @@ input[type=number],.log-grid,.weight-control{font-variant-numeric:tabular-nums l
 .plate-group input:checked+span::before{content:"✓";margin-right:4px}
 .plate-group input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:399px){.plate-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Three-step plan editor */
+.wizard{max-width:570px}
+.wizard .between>strong{font-size:19px}
+.wizard h2{font-size:clamp(23px,6.7vw,30px);line-height:1.12;margin:16px 0 5px}
+.wizard h3{margin:15px 0 8px}
+.wizard p{color:var(--muted);font-size:14px}
+.wizard small{display:block;font-size:13px;line-height:1.35}
+.wizard summary{color:var(--accent);padding-block:8px}
+.wizard-steps,.frequency{display:flex;gap:5px}
+.wizard-steps button,.frequency button{flex:1;min-height:44px;background:none;font-size:14px;font-weight:600}
+.wizard-steps button{border-top:3px solid var(--line);text-align:left;padding:0;color:var(--muted)}
+.wizard-steps .reached{color:var(--accent);border-color:currentColor}
+.wizard-steps [aria-current]{font-weight:800}
+.system-options{display:grid;gap:8px;margin-top:16px}
+.system-options button{display:grid;align-items:center;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;border-radius:12px;border:1px solid var(--line);padding:12px;text-align:left;background:var(--panel)}
+.system-options button:before{content:"";width:17px;height:17px;border-radius:50%;border:1px solid var(--muted);box-sizing:border-box}
+.system-options button[aria-pressed=true]{border-color:var(--accent);background:var(--soft)}
+.system-options button[aria-pressed=true]:before{border:5px solid var(--accent)}
+.system-options button>small{text-align:right;font-size:12px}
+.system-options strong{font-size:17px}
+.system-bars{display:flex;gap:3px;height:24px;align-items:end;justify-content:end}
+.system-bars i{width:7px;background:var(--accent);border-radius:2px}
+.plan-sample{background:var(--cobalt);color:white;border-radius:12px;padding:14px 16px;margin:14px 0}
+.plan-sample strong{display:block;font-size:20px;margin:3px 0}
+.plan-sample small,.plan-sample p,.plan-sample summary{color:white;margin:0}
+.plan-sample summary{font-size:14px}
+.frequency{margin-bottom:14px}
+.frequency button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:0;font-size:17px}
+.frequency button[aria-pressed=true]{background:var(--cobalt);color:white;font-weight:800}
+.training-unit{border-top:1px solid var(--line);padding:6px 0}
+.unit-title,.lift-toggle{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.unit-title button,.unit-summary,.lift-toggle{background:none;text-align:left;padding:0;min-height:44px}
+.unit-title button{flex:1;font-weight:700;font-size:17px}
+.unit-title button:before{display:inline-block;content:'›';width:18px;color:var(--accent)}
+.unit-title [aria-expanded=true]:before{content:'⌄'}
+.wizard .unit-title select{width:44%;margin:0;border:0;background:var(--soft);color:var(--accent);font-weight:600;padding:7px}
+.unit-content{margin:6px 0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.unit-summary{color:var(--muted);font-size:14px;padding-left:18px;width:100%}
+.lift-toggle{width:100%;min-height:48px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.lift-toggle small{max-width:44%;flex:none;text-align:right}
+.lift-fields{padding:4px 0 10px;border-bottom:1px solid var(--line)}
+.wizard .lift-fields .cycle-pair{margin:0}
+.wizard #cycleAdd{background:transparent;color:var(--accent);font-weight:600;border:none;padding-inline:0}
+.wizard select option{background:var(--field);color:var(--text)}
+.wizard .remove-lift{color:var(--danger)}
+.preview-days{margin:14px 0}
+.preview-days button{display:block;width:100%;text-align:left;background:none;padding:9px 12px;border-left:3px solid transparent;overflow-wrap:anywhere}
+.preview-days [aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+.preview-days strong{color:var(--accent)}
+.week-curve{display:block;width:100%;margin-top:8px}
+.week-curve text{fill:white;text-anchor:middle;font-size:11px}
+.wizard .cycle-warning{color:var(--amber);margin:10px 0}
+.wizard .week-row{border-bottom:1px solid var(--line);border-radius:0;font-size:14px;grid-template-columns:32px 1.4fr 1fr 1.25fr}
+.wizard .workout-actions small{font-size:13px}
+@media(max-width:360px){.system-options button{gap:6px;padding:10px 8px}.system-options strong{font-size:15px}}
 </style></head><body><div id="saveWarning" role="alert" hidden><span></span><button class="secondary" onclick="fullBackup()">JSON sichern</button></div><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark"><svg width="26" height="22" viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="M0 17 7 3h6L6 17zm7 4L17 1h6L13 21zm9 0 7-14h5l-7 14z"/></svg></div>Trainingslog</div><nav class="nav" id="desktopNav"></nav><div class="local">Lokal gespeichert</div></aside><main class="main" id="main"></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Navigation"></nav><div id="modalRoot"></div><div id="toastRoot" role="status"></div>
 <script>
 'use strict';
@@ -842,7 +895,7 @@ function navigationPath(){
   if(detail)path.push('exercise');
   else if(planScreen&&!state.active){
     if(planScreen.id)path.push('plan');
-    if(planScreen.edit)path.push('editor');
+    if(planScreen.edit)for(let i=0;i<=planScreen.page;i++)path.push('editor');
   }
   if(modalRoot.firstChild)path.push('dialog');
   return path;
@@ -886,7 +939,9 @@ window.addEventListener('popstate',event=>{
     if(modalRoot.firstChild)closeModal();
     if(target===0&&detail)leaveDetail();
     else if(planScreen&&target<navigationPath().length-1){
-      if(target===0)go('training');
+      const step=target-(planScreen.id?2:1);
+      if(planScreen.edit&&step>=0)moveEditor(step);
+      else if(target===0)go('training');
       else planBack();
     }
   }else if(target>depth){
@@ -1412,9 +1467,26 @@ function readBackup(text){
       check(exercise&&Number.isFinite(lift.rm)&&lift.rm>=0&&lift.rm<=9999&&[0.5,1,1.25,2,2.5,4,5].includes(lift.step));
       check(exercise.equipment==='Anderes'||lift.rm>0);
     }
-    for(const week of plan.weeks){
-      check(Array.isArray(week)&&week.length);
-      for(const block of week)check(Array.isArray(block)&&inRange(block[0],20)&&inRange(block[1],100)&&pct(block[2])&&(block[3]===undefined||typeof block[3]==='boolean'));
+    const validWeeks=weeks=>{
+      check(Array.isArray(weeks)&&weeks.length>0);
+      for(const week of weeks){
+        check(Array.isArray(week)&&week.length);
+        for(const block of week)check(Array.isArray(block)&&inRange(block[0],20)&&inRange(block[1],100)&&pct(block[2])&&(block[3]===undefined||typeof block[3]==='boolean'));
+      }
+    };
+    validWeeks(plan.weeks);
+    for(const l of plan.lifts)if(l.adjusted!==undefined){
+      validWeeks(l.adjusted);check(l.adjusted.length<=plan.weeks.length);
+    }
+    if(plan.schedule!==undefined){
+      check(Array.isArray(plan.schedule)&&inRange(plan.schedule.length,7));
+      const remaining=new Set(plan.lifts.flatMap(liftDays));
+      for(const group of plan.schedule){
+        check(group&&remaining.delete(group.day)&&inRange(group.weekday+1,8)&&Number.isInteger(group.weekday));
+        const expected=plan.lifts.filter(l=>liftDays(l).includes(group.day)).map(l=>l.id);
+        check(Array.isArray(group.ids)&&group.ids.length===expected.length&&expected.every(id=>group.ids.includes(id)));
+      }
+      check(!remaining.size);
     }
   }
   const sessions=data.active?[...data.sessions,data.active]:data.sessions;
@@ -1501,16 +1573,22 @@ const systems={
 let planScreen=null;
 const planBasis=(p,l)=>systemOf(p,l)==='wendler'?'TM':'1RM';
 function planWeight(p,lift,percent){
-  if(repsOnly(lift.id))return 0;
+  if(lift.id&&repsOnly(lift.id))return 0;
   const base=lift.rm*(systemOf(p,lift)==='wendler'?0.9:1);
   return Math.round(base*percent/(100*lift.step)+1e-9)*lift.step;
 }
 const liftDays=lift=>lift.days??[0];
-const daysOf=p=>[...new Set(p.lifts.flatMap(liftDays))].sort((a,b)=>a-b);
-const dayName=d=>'Tag '+String.fromCharCode(65+d);
-const liftsOn=(p,d)=>p.lifts.filter(l=>liftDays(l).includes(d));
+const weekdays=['Flexibel','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+const daysOf=p=>p.schedule?.map(g=>g.day)??[...new Set(p.lifts.flatMap(liftDays))].sort((a,b)=>a-b);
+const unitLabel=(i,weekday)=>'Training '+(i+1)+(weekday?' · '+weekdays[weekday]:'');
+const dayName=(p,d)=>unitLabel(daysOf(p).indexOf(d),p.schedule?.find(g=>g.day===d)?.weekday);
+function liftsOn(p,d){
+  const group=p.schedule?.find(g=>g.day===d);
+  return group?group.ids.map(id=>p.lifts.find(l=>l.id===id)):p.lifts.filter(l=>liftDays(l).includes(d));
+}
 const systemOf=(p,l)=>l?.system||p.system;
 const programWeek=(p,l,w)=>{
+  if(l.adjusted?.[w])return l.adjusted[w];
   if(!l.system)return p.weeks[w];
   const cycle=systems[l.system].weeks;
   return cycle[w%cycle.length];
@@ -1587,7 +1665,7 @@ function nextTraining(){
   if(!plan)return '';
   const w=nextWeek(plan),d=nextDay(plan,w),day=dayProgress(plan,w,d);
   return `<section class="card today-start next-plan"><h2>Nächstes Training</h2>
-    <button class="plan-link" onclick="openPlan('${plan.id}')"><strong>${esc(plan.name)}</strong><span>Woche ${w+1}/${plan.weeks.length} · ${dayName(d)} ›</span></button>
+    <button class="plan-link" onclick="openPlan('${plan.id}')"><strong>${esc(plan.name)}</strong><span>Woche ${w+1}/${plan.weeks.length} · ${dayName(plan,d)} ›</span></button>
     <div class="cycle-progress">${plan.weeks.map((_,i)=>`<i class="${weekStatus(plan,i)}"></i>`).join('')}</div>
     <small>${day.rows.filter(r=>r.status!=='done').map(r=>esc(ex(r.lift.id).name)).join(' · ')}</small>
     <button class="secondary full" onclick="launchNext('${plan.id}')">${day.status==='partial'?'Fortsetzen':'Einheit starten'}</button></section>`;
@@ -1596,19 +1674,6 @@ function launchNext(id){
   const p=state.plans.find(p=>p.id===id),week=nextWeek(p);
   if(week<0||state.active)return;
   planScreen={id,week,day:nextDay(p,week),lift:0};startWeek();
-}
-function updateLiftDays(index,box){
-  const lift=planScreen.draft.lifts[index],days=new Set(liftDays(lift));
-  if(box.checked)days.add(Number(box.value));else days.delete(Number(box.value));
-  if(!days.size){box.checked=true;toast('Mindestens einen Trainingstag wählen.');return}
-  lift.days=[...days].sort((a,b)=>a-b);
-}
-function scheduleFields(l,i){
-  return `<small>Trainingstage pro Woche</small>
-    <div class="day-checks">${Array.from({length:7},(_,d)=>`<label><input type="checkbox" aria-label="${dayName(d)}" value="${d}" ${liftDays(l).includes(d)?'checked':''} onchange="updateLiftDays(${i},this)">${dayName(d).slice(-1)}</label>`).join('')}</div>
-    <label>Progression<select onchange="planScreen.draft.lifts[${i}].system=this.value;render()"><option value="">Wie im Wochenplan</option>
-    ${Object.entries(systems).filter(([k])=>k!=='custom').map(([k,v])=>`<option value="${k}" ${l.system===k?'selected':''}>${v.title}</option>`).join('')}</select></label>
-    ${l.system?`<small>${systemNotes[l.system]} Die Vorlage wiederholt sich bei längeren Plänen.</small>`:''}`;
 }
 function planList(){
   return `<section class="card today-start"><h2>Meine Trainingspläne</h2>
@@ -1628,15 +1693,25 @@ function openPlan(id){
   render();main.scrollTop=0;window.scrollTo(0,0);
 }
 function editPlan(id){
-  const p=state.plans.find(p=>p.id===id);
-  planScreen={edit:true,id,draft:p?structuredClone(p):{id:uid(),name:'',system:'linear',weeks:structuredClone(systems.linear.weeks),lifts:[]}};
-  render();main.scrollTop=0;window.scrollTo(0,0);
+  const plan=state.plans.find(p=>p.id===id);
+  const draft=plan?structuredClone(plan):{id:uid(),name:'Kraftaufbau',system:'linear',weeks:structuredClone(systems.linear.weeks),lifts:[]};
+  startEditor(draft,id);
 }
 function repeatCycle(id){
   const draft=structuredClone(state.plans.find(p=>p.id===id));
   draft.id=uid();
   draft.name=draft.name.slice(0,56)+' · Neuer Zyklus';
-  planScreen={edit:true,draft};
+  startEditor(draft);
+}
+function startEditor(draft,id){
+  const groups=draft.schedule??daysOf(draft).map(day=>({day,weekday:0,ids:liftsOn(draft,day).map(l=>l.id)}));
+  const count=groups.length||1;
+  for(let day=0;day<7;day++)if(!groups.some(g=>g.day===day))groups.push({day,weekday:0,ids:[]});
+  delete draft.schedule;
+  planScreen={edit:true,id,draft,groups,count,page:0,open:0,expanded:'',preview:'',choice:draft.system};
+  showEditor();
+}
+function showEditor(){
   render();main.scrollTop=0;window.scrollTo(0,0);
 }
 function planBack(){
@@ -1648,72 +1723,263 @@ function removePlan(){
   state.plans=state.plans.filter(p=>p.id!==planScreen.id);
   save();go('training');
 }
-function planEditor(){
-  const p=planScreen.draft;
-  return `<form class="lifts cycle" id="cycleEditor" onsubmit="savePlan(event)">
-    <div class="between"><h2>${planScreen.id?'Plan bearbeiten':'Neuer Trainingsplan'}</h2><button class="link-btn" type="button" onclick="planBack()">Abbrechen</button></div>
-    <section class="card"><label>Planname<input required maxlength="70" placeholder="z. B. Kraftaufbau" value="${esc(p.name)}" oninput="planScreen.draft.name=this.value"></label>
-    <label>Trainingssystem<select id="cycleSystem" onchange="switchSystem(this)">${Object.entries(systems).map(([key,s])=>`<option value="${key}" ${key===p.system?'selected':''}>${s.title}</option>`).join('')}</select></label>
-    ${systemInfo(p,true)}<small>Du kannst pro Übung eigene Trainingstage und eine abweichende Progression wählen.</small></section>
-    <section class="card"><h3>Übungen</h3><small>A bis G sind Trainingstage in deiner Reihenfolge. Wähle denselben Buchstaben für Übungen, die du gemeinsam trainierst.</small>
-    <div id="cycleLifts">${planLiftFields(p)}</div>
-    <select id="cycleAdd" aria-label="Übung hinzufügen" onchange="addPlanLift(this.value)"><option value="">+ Übung hinzufügen</option>${state.exercises.slice().sort(libraryOrder).map(e=>`<option value="${e.id}" ${p.lifts.some(l=>l.id===e.id)?'disabled':''}>${esc(e.name)} · ${esc(e.equipment)}</option>`).join('')}</select>
-    <small>Langhantel inkl. ${num(barWeight())} kg Stange. Kurzhantel je Hantel. Bei «Anderes» zählen nur Sätze und Wiederholungen.</small></section>
-    <section class="card"><h3>Wochenplan</h3>
-    <div id="cycleWeeks">${weekFields(p)}</div>
-    <button class="secondary full" type="button" onclick="addWeek()">+ Woche hinzufügen</button>
-    ${p.weeks.length>1?'<button type="button" class="link-btn" onclick="dropWeek()">Letzte Woche entfernen</button>':''}</section>
-    <button class="primary quick-entry" type="submit">Plan speichern</button>
-    ${planScreen.id?'<button class="link-btn" style="color:var(--danger)" type="button" onclick="removePlan()">Plan löschen</button>':''}</form>`;
+const systemSummary={
+  linear:'Mehr Gewicht, weniger Wiederholungen. Die letzte Woche ist leichter.',
+  five:'Fünf Sätze à fünf Wiederholungen. Das Gewicht steigt jede Woche.',
+  wendler:'Drei Arbeitssätze mit steigendem Gewicht. Jede vierte Woche ist leichter.',
+  custom:'Dauer, Sätze, Wiederholungen und Gewichte selbst festlegen.'
+};
+function systemBars(key){
+  if(key==='custom')return '';
+  return '<span class="system-bars" aria-hidden="true">'+systems[key].weeks.map(w=>
+    `<i style="height:${Math.max(4,(Math.max(...w.map(b=>b[2]))-50)*.45)}px"></i>`).join('')+'</span>';
 }
-function planLiftFields(p){
-  return p.lifts.map((l,i)=>`<div class="cycle-lift">
-    <div class="between"><strong>${exerciseLabel(ex(l.id))}</strong><button type="button" class="icon-btn" aria-label="Übung entfernen" onclick="planScreen.draft.lifts.splice(${i},1);render()">×</button></div>
-    ${repsOnly(l.id)?'':`<div class="cycle-pair"><label>1RM (kg)<input type="number" required inputmode="decimal" min="0.01" step="any" max="9999" value="${l.rm||''}" oninput="planScreen.draft.lifts[${i}].rm=Number(this.value)"></label>
-    <label>Rundung (kg)<select onchange="planScreen.draft.lifts[${i}].step=Number(this.value)">${[0.5,1,1.25,2,2.5,4,5].map(v=>`<option value="${v}" ${v===l.step?'selected':''}>${num(v)}</option>`).join('')}</select></label></div>`}
-    ${scheduleFields(l,i)}</div>`).join('');
+function systemStep(){
+  const {choice,draft:p}=planScreen,s=systems[choice];
+  const example=p.lifts.find(l=>!repsOnly(l.id)&&l.rm>0);
+  const rm=example?.rm||100,step=example?.step||2.5;
+  const sample=s.weeks[0].map(([n,r,pct,plus])=>{
+    const kg=planWeight({system:choice},{id:example?.id,rm,step},pct);
+    return n+' × '+r+(plus?'+':'')+' mit '+num(kg)+' kg';
+  });
+  return `<h2>Wie möchtest du trainieren?</h2><p>Wähle das Grundprinzip für deinen Plan.</p>
+    <div class="system-options">${Object.entries(systems).map(([key,item])=>`
+      <button type="button" aria-pressed="${key===choice}" data-system="${key}" onclick="planScreen.choice='${key}';render();main.querySelector('[data-system=${key}]').focus({preventScroll:true})">
+        <span><strong>${item.title}</strong><small>${systemSummary[key]}</small></span>
+        <small>${key==='custom'?'Dauer frei':item.weeks.length+' Wochen'}${systemBars(key)}</small>
+      </button>`).join('')}</div>
+    <section class="plan-sample"><small>Beispiel · Woche 1 · ${example?esc(ex(example.id).name):'Bench'} · Maximum ${num(rm)} kg</small>
+      <strong>${sample.join('<br>')}</strong>
+      <details><summary>So funktioniert’s</summary><p>${systemNotes[choice]}</p></details>
+    </section>`;
 }
-function addPlanLift(id){
-  if(!id)return;
-  planScreen.draft.lifts.push({id,rm:0,step:paired(id)?1:2.5});
-  render();
-  document.querySelector('.cycle-lift:last-child input')?.focus();
+function activeGroups(){return planScreen.groups.slice(0,planScreen.count)}
+function usedLifts(){
+  const ids=new Set(activeGroups().flatMap(g=>g.ids));
+  return planScreen.draft.lifts.filter(l=>ids.has(l.id));
 }
-function switchSystem(select){
-  const p=planScreen.draft;
-  const changed=JSON.stringify(p.weeks)!==JSON.stringify(systems[p.system].weeks);
-  if(changed&&!confirm('Eigene Wochenvorgaben durch diese Vorlage ersetzen? Name und Übungen bleiben erhalten.')){select.value=p.system;return}
-  p.system=select.value;p.weeks=structuredClone(systems[p.system].weeks);render();
+function weekProtected(p,n){
+  return state.sessions.some(s=>s.planId===p.id&&s.planWeek>=n);
 }
-function weekFields(p){
-  return `<div class="cycle-inputs"><small>Wo.</small><small>Sätze</small><small>Wdh.</small><small>% ${planBasis(p)}</small><small>+</small></div>`+
-    p.weeks.map((week,i)=>week.map(([n,r,pct,plus],j)=>`<div class="cycle-inputs">
-      <b>${j?'':i+1}</b>${[n,r,pct].map((v,k)=>`<input aria-label="Woche ${i+1}, Block ${j+1}, ${['Sätze','Wiederholungen','Prozent'][k]}" type="number" required min="1" max="${k?100:20}" step="${k===2?'any':1}" inputmode="${k===2?'decimal':'numeric'}" value="${v||''}" oninput="planScreen.draft.weeks[${i}][${j}][${k}]=Number(this.value)">`).join('')}
-      <input type="checkbox" aria-label="Mindestwiederholungen" ${plus?'checked':''} onchange="planScreen.draft.weeks[${i}][${j}][3]=this.checked"></div>`).join('')).join('')+'<small>+ markiert eine Mindestanzahl an Wiederholungen.</small>';
-}
-function addWeek(){
-  const weeks=planScreen.draft.weeks;
-  weeks.push(structuredClone(weeks.at(-1)));render();
-  document.getElementById('cycleWeeks').lastElementChild.scrollIntoView({block:'nearest'});
-}
-function dropWeek(){
-  const p=planScreen.draft;
-  if(state.sessions.some(s=>s.planId===p.id&&s.planWeek===p.weeks.length-1))return toast('Diese Woche enthält bereits Trainings.');
-  p.weeks.pop();render();
-}
-function savePlan(event){
-  event.preventDefault();
-  const p=planScreen.draft;
-  p.name=p.name.trim();
-  if(!p.name||!p.lifts.length)return toast('Bitte Planname und Übungen angeben.');
-  for(const l of p.lifts){
-    const min=ex(l.id).equipment==='Langhantel'?barWeight():0.01;
-    if(!repsOnly(l.id)&&p.weeks.some((_,w)=>programWeek(p,l,w).some(b=>planWeight(p,l,b[2])<min)))
-      return toast(ex(l.id).name+': Ziel unter '+num(min)+' kg. Bitte Rundung oder Vorgaben prüfen.');
+function chooseSystem(){
+  const {draft:p,choice}=planScreen;
+  if(p.system===choice)return true;
+  const weeks=structuredClone(systems[choice].weeks);
+  if(choice==='custom')while(weeks.length<p.weeks.length)weeks.push(structuredClone(weeks[0]));
+  if(weekProtected(p,weeks.length)){
+    toast('Spätere Wochen enthalten Trainings. Starte dafür einen neuen Plan.');return false;
   }
-  const index=state.plans.findIndex(item=>item.id===p.id);
-  if(index<0)state.plans.push(p);else state.plans[index]=p;
-  save();openPlan(p.id);
+  const changed=JSON.stringify(p.weeks)!==JSON.stringify(systems[p.system].weeks)||p.lifts.some(l=>l.adjusted);
+  if(changed&&!confirm('Eigene Wochenvorgaben durch die neue Vorlage ersetzen? Übungen und Trainingstage bleiben erhalten.'))return false;
+  for(const l of p.lifts)delete l.adjusted;
+  p.system=choice;p.weeks=weeks;
+  return true;
+}
+function resizeWeeks(value){
+  const p=planScreen.draft,n=Number(value);
+  if(!Number.isInteger(n)||n<1||n>Math.max(52,p.weeks.length)){toast('Bitte eine gültige Dauer wählen.');render();return}
+  if(weekProtected(p,n)){toast('Diese Wochen enthalten bereits Trainings.');render();return}
+  if(n<p.weeks.length&&!confirm('Die letzten Wochenvorgaben entfernen?')){render();return}
+  while(p.weeks.length<n)p.weeks.push(structuredClone(p.weeks.at(-1)));
+  p.weeks.length=n;
+  for(const l of p.lifts)if(l.adjusted)l.adjusted.length=Math.min(l.adjusted.length,n);
+  render();
+}
+function changeFrequency(n){
+  const a=planScreen;
+  const removed=a.groups.slice(n,a.count);
+  if(removed.some(g=>state.sessions.some(s=>s.planId===a.draft.id&&(s.planDay??0)===g.day))){
+    toast('Diese Einheit enthält bereits Trainings. Erstelle dafür einen neuen Plan.');return;
+  }
+  if(removed.some(g=>g.ids.length)&&!confirm('Die letzten Einheiten aus dem Wochenplan nehmen? Bis zum Speichern kannst du sie wieder einblenden.'))return;
+  a.open=n>a.count?a.count:Math.min(n-1,Math.max(0,a.open));
+  a.count=n;a.expanded='';render();
+}
+function addPlanLift(id,i){
+  if(!id)return;
+  const a=planScreen,g=a.groups[i];
+  if(g.ids.includes(id))return;
+  if(!a.draft.lifts.some(l=>l.id===id))a.draft.lifts.push({id,rm:0,step:paired(id)?1:2.5});
+  g.ids.push(id);a.expanded=id;render();
+  const input=main.querySelector('.lift-fields input');
+  if(input&&!input.value)input.focus();
+}
+function removePlanLift(i,id){
+  const a=planScreen,g=a.groups[i];
+  if(state.sessions.some(s=>s.planId===a.draft.id&&(s.planDay??0)===g.day&&s.exercises.some(e=>e.id===id))){
+    toast('Für diese Übung gibt es bereits Plandaten. Starte einen neuen Plan.');return;
+  }
+  g.ids=g.ids.filter(x=>x!==id);a.expanded='';render();
+}
+function overrideSystem(select,index){
+  const l=planScreen.draft.lifts[index];
+  if(l.adjusted&&!confirm('Die eigenen Wochenwerte dieser Übung zurücksetzen?')){select.value=l.system||'';return}
+  delete l.adjusted;l.system=select.value;render();
+}
+function cycleWarning(p,l){
+  if(!l.system)return '';
+  const n=systems[l.system].weeks.length,m=p.weeks.length;
+  if(n===m)return '';
+  return '<p class="cycle-warning">'+(n<m?'Ab Woche '+(n+1)+' wiederholt sich '+systems[l.system].title+' ab Woche 1.':'Dieser Plan endet nach '+m+' Wochen. Die Vorlage endet vorzeitig.')+'</p>';
+}
+function liftFields(p,l,i){
+  const index=p.lifts.indexOf(l),groups=activeGroups().flatMap((g,n)=>g.ids.includes(l.id)?[n+1]:[]);
+  const path='planScreen.draft.lifts['+index+']';
+  return `<div class="lift-fields">
+    ${repsOnly(l.id)?'<small>Nur Sätze und Wiederholungen</small>':`<div class="cycle-pair">
+      <label>Max. für 1 Wdh. (kg)${paired(l.id)?' je Hantel':''}<input type="number" required inputmode="decimal" min="0.01" max="9999" step="any" value="${l.rm||''}" oninput="${path}.rm=Number(this.value)"></label>
+      <label>Gewichtsschritt<select onchange="${path}.step=Number(this.value)">${[0.5,1,1.25,2,2.5,4,5].map(v=>`<option value="${v}" ${v===l.step?'selected':''}>${num(v)} kg</option>`).join('')}</select></label>
+    </div><small>${ex(l.id).equipment==='Langhantel'?'Gesamtgewicht inklusive '+num(barWeight())+' kg Stange.':'Gib dein Maximum für eine Wiederholung ein.'}</small>`}
+    <label>Trainingssystem<select onchange="overrideSystem(this,${index})"><option value="">Wie im Plan · ${systems[p.system].title}</option>
+      ${Object.entries(systems).filter(([k])=>k!=='custom').map(([k,v])=>`<option value="${k}" ${l.system===k?'selected':''}>${v.title}</option>`).join('')}</select></label>
+    ${cycleWarning(p,l)}
+    ${groups.length>1?'<small>Diese Werte gelten für Training '+groups.join(' und ')+'.</small>':''}
+    <button class="link-btn remove-lift" type="button" onclick="removePlanLift(${i},'${l.id}')">Aus Training ${i+1} entfernen</button>
+  </div>`;
+}
+function weekStep(){
+  const {draft:p,count,open,expanded}=planScreen;
+  return `<h2>Deine Trainingswoche</h2><p>${systems[p.system].title} · ${p.weeks.length} Wochen</p>
+  <label>Planname<input required maxlength="70" id="planName" placeholder="z. B. Kraftaufbau" value="${esc(p.name)}" oninput="planScreen.draft.name=this.value"></label>
+  <details ${p.system==='custom'?'open':''}><summary>Wochenplan anpassen</summary>
+    <label>Dauer<select onchange="resizeWeeks(this.value)">${Array.from({length:Math.max(52,p.weeks.length)},(_,i)=>`<option value="${i+1}" ${i+1===p.weeks.length?'selected':''}>${i+1} ${i?'Wochen':'Woche'}</option>`).join('')}</select></label>
+    <button class="link-btn" type="button" onclick="editWeeks()">Vorgaben für alle Übungen bearbeiten</button>
+    <small>Individuelle Vorgaben je Übung haben Vorrang.</small>
+  </details>
+  <h3>Wie oft trainierst du pro Woche?</h3>
+  <div class="frequency">${Array.from({length:7},(_,i)=>`<button type="button" aria-label="${i+1} Mal pro Woche" aria-pressed="${i+1===count}" onclick="changeFrequency(${i+1})">${i+1}</button>`).join('')}</div>
+  ${activeGroups().map((g,i)=>`<section class="training-unit">
+    <div class="unit-title"><button type="button" aria-expanded="${i===open}" onclick="planScreen.open=${open===i?-1:i};planScreen.expanded='';render()">Training ${i+1}</button>
+    <select aria-label="Wochentag für Training ${i+1}" onchange="planScreen.groups[${i}].weekday=Number(this.value)">${weekdays.map((name,n)=>`<option value="${n}" ${n===g.weekday?'selected':''}>${name}</option>`).join('')}</select></div>
+    ${open===i?`<div class="unit-content">${g.ids.map(id=>{
+      const l=p.lifts.find(item=>item.id===id);
+      return `<button class="lift-toggle" type="button" aria-expanded="${expanded===id}" onclick="planScreen.expanded='${expanded===id?'':id}';render()">
+        <span>${exerciseLabel(ex(id))}</span><small>${repsOnly(id)?'Wdh.':l.rm?'Max. '+num(l.rm)+' kg':'Maximum eingeben'} ${expanded===id?'⌄':'›'}</small></button>
+        ${expanded===id?liftFields(p,l,i):''}`;
+    }).join('')}
+    <select id="cycleAdd" aria-label="Übung zu Training ${i+1} hinzufügen" onchange="addPlanLift(this.value,${i})"><option value="">+ Übung hinzufügen</option>${state.exercises.filter(e=>!g.ids.includes(e.id)).sort(libraryOrder).map(e=>`<option value="${e.id}">${esc(e.name)} · ${esc(e.equipment)}</option>`).join('')}</select></div>`:
+    `<button type="button" class="unit-summary" onclick="planScreen.open=${i};planScreen.expanded='';render()">${g.ids.map(id=>esc(ex(id).name)).join(' · ')||'+ Übung hinzufügen'}</button>`}
+  </section>`).join('')}
+  <small>Ohne festen Wochentag wählst du «Flexibel». Die Reihenfolge der Einheiten bleibt gleich.</small>`;
+}
+function validateWeek(){
+  const a=planScreen,p=a.draft;
+  if(!p.name.trim()){document.getElementById('planName')?.focus();toast('Gib dem Plan einen Namen.');return false}
+  for(const [i,g] of activeGroups().entries()){
+    const bad=g.ids.find(id=>{
+      const l=p.lifts.find(item=>item.id===id);
+      return !repsOnly(id)&&(!(l.rm>=0.01&&l.rm<=9999)||p.weeks.some((_,w)=>prescription(p,l,w).some(b=>b.kg<(ex(id).equipment==='Langhantel'?barWeight():.01))));
+    });
+    if(!g.ids.length||bad){
+      a.page=1;a.open=i;a.expanded=bad||'';render();
+      main.querySelector(bad?'.lift-fields input':'#cycleAdd')?.focus();
+      toast(bad?ex(bad).name+': Maximum und Gewichtsschritt prüfen. Mindestgewicht '+(ex(bad).equipment==='Langhantel'?num(barWeight())+' kg.':'über 0 kg.'):'Füge Training '+(i+1)+' eine Übung hinzu.');
+      return false;
+    }
+  }
+  return true;
+}
+function selectPreview(i){
+  const a=planScreen;
+  a.open=i;a.preview=a.groups[i].ids[0];render();
+}
+function previewGraphic(values){
+  const min=Math.min(...values),max=Math.max(...values);
+  const points=values.map((v,i)=>[values.length===1?160:28+264*i/(values.length-1),max===min?43:66-(v-min)*43/(max-min)]);
+  const gap=Math.ceil(values.length/6);
+  return `<svg class="week-curve" viewBox="0 0 320 96" aria-hidden="true">
+    <path d="M12 74H308" stroke="#ffffff55"/><polyline fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" points="${points.map(pt=>pt.join(',')).join(' ')}"/>
+    ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" fill="white"/>${i===values.length-1||(!(i%gap)&&i<=values.length-1-gap)?`<text x="${x}" y="${y-8}">${num(values[i])}</text><text x="${x}" y="91">W${i+1}</text>`:''}`).join('')}
+  </svg>`;
+}
+function previewStep(){
+  const a=planScreen,p=a.draft,groups=activeGroups(),g=groups[a.open];
+  const l=p.lifts.find(item=>item.id===a.preview),reps=repsOnly(l.id),tm=systemOf(p,l)==='wendler';
+  const rows=p.weeks.map((_,w)=>prescription(p,l,w));
+  const values=rows.map(blocks=>Math.max(...blocks.map(b=>reps?b.reps:b.kg)));
+  const unavailable=ex(l.id).equipment==='Langhantel'&&rows.some(blocks=>blocks.some(b=>!plateLoad(b.kg)));
+  return `<h2>${esc(p.name)}</h2><p>${p.weeks.length} Wochen · ${a.count} × pro Woche</p>
+    <div class="preview-days">${groups.map((group,i)=>`<button type="button" aria-pressed="${a.open===i}" onclick="selectPreview(${i})"><strong>${unitLabel(i,group.weekday)}</strong>
+      <small>${group.ids.map(id=>esc(ex(id).name)).join(' · ')}</small></button>`).join('')}</div>
+    <label>Übung ansehen<select onchange="planScreen.preview=this.value;render()">${g.ids.map(id=>`<option value="${id}" ${l.id===id?'selected':''}>${esc(ex(id).name)} · ${esc(ex(id).equipment)}</option>`).join('')}</select></label>
+    <div class="plan-sample"><strong>${systems[systemOf(p,l)].title}</strong>
+      <small>${reps?'Meiste Wiederholungen pro Satz':paired(l.id)?'Höchstes Gewicht je Hantel in kg':'Höchstes Gewicht pro Woche in kg'}</small>
+      ${previewGraphic(values)}</div>
+    ${cycleWarning(p,l)}
+    ${unavailable?'<p class="cycle-warning">Einzelne Zielgewichte lassen sich mit deinen Scheiben nicht exakt laden.</p>':''}
+    <small>${reps?'Nur Wiederholungen':tm?'Trainingsmaximum = 90 % von '+num(l.rm)+' kg = '+num(l.rm*.9)+' kg':'Maximum für eine Wiederholung · '+num(l.rm)+' kg'}${rows.some(w=>w.some(b=>b.plus))?' · + bedeutet mindestens.':''}</small>
+    <button type="button" class="link-btn" onclick="editWeeks(true)">Wochen für ${esc(ex(l.id).name)} bearbeiten</button>
+    <div class="week-row"><small>Wo.</small><small>Sätze × Wdh.</small><small>${reps?'':tm?'% TM':'% Max.'}</small><small>${reps?'':'Gewicht'}</small></div>
+    ${rows.map((blocks,i)=>`<div class="week-row"><b>${i+1}</b><span>${blocks.map(b=>b.sets+' × '+b.reps+(b.plus?'+':'')).join('<br>')}</span><span>${reps?'':blocks.map(b=>num(b.pct)+' %').join('<br>')}</span><b>${reps?'':blocks.map(b=>num(b.kg)+' kg').join('<br>')}</b></div>`).join('')}`;
+}
+function editWeeks(individual=false){
+  const a=planScreen,p=a.draft,l=individual?p.lifts.find(item=>item.id===a.preview):null;
+  const weeks=p.weeks.map((w,i)=>l?programWeek(p,l,i):w);
+  const reps=l&&repsOnly(l.id);
+  modal(`<form class="cycle" id="weekForm"><div class="between"><h2>${l?esc(ex(l.id).name):'Wochenplan'}</h2><button class="icon-btn" type="button" onclick="closeModal()">×</button></div>
+    <small>${l?'Gilt für alle Einheiten dieser Übung. ':''}+ bedeutet mindestens so viele Wiederholungen.</small>
+    <div class="cycle-inputs"><small>Wo.</small><small>Sätze</small><small>Wdh.</small><small>${reps?'':'% '+planBasis(p,l)}</small><small>+</small></div>
+    ${weeks.map((blocks,i)=>blocks.map(([sets,r,pct,plus],j)=>`<div class="cycle-inputs week-edit"><b>${j?'':i+1}</b>
+      ${[sets,r,pct].map((v,k)=>`<input aria-label="Woche ${i+1}, Block ${j+1}, ${['Sätze','Wiederholungen','Prozent'][k]}" type="number" required min="1" max="${k?100:20}" step="${k===2?'any':1}" inputmode="${k===2?'decimal':'numeric'}" value="${v}" ${k===2&&reps?'style="visibility:hidden"':''}>`).join('')}
+      <input type="checkbox" aria-label="Mindestwiederholungen" ${plus?'checked':''}></div>`).join('')).join('')}
+    <button class="primary full">Übernehmen</button>
+    ${l?.adjusted?'<button class="link-btn" type="button" onclick="resetLiftWeeks()">Auf Vorlage zurücksetzen</button>':''}</form>`);
+  document.getElementById('weekForm').onsubmit=e=>{
+    e.preventDefault();
+    const inputs=e.currentTarget.querySelectorAll('.week-edit');
+    let n=0;
+    const updated=weeks.map(blocks=>blocks.map(()=>{
+      const [sets,r,pct,plus]=inputs[n++].querySelectorAll('input');
+      const b=[+sets.value,+r.value,+pct.value];if(plus.checked)b.push(true);return b;
+    }));
+    if(l){
+      if(!reps&&updated.some(w=>w.some(b=>planWeight(p,l,b[2])<(ex(l.id).equipment==='Langhantel'?barWeight():.01))))return toast('Gewicht zu niedrig. Bitte Prozente prüfen.');
+      l.adjusted=updated;
+    }else p.weeks=updated;
+    closeModal();render();
+  };
+}
+function resetLiftWeeks(){
+  const a=planScreen;
+  delete a.draft.lifts.find(l=>l.id===a.preview).adjusted;
+  closeModal();render();
+}
+function moveEditor(page){
+  const a=planScreen;
+  if(page===a.page)return;
+  if(a.page===0&&page>0&&!chooseSystem())return;
+  if(page===2){
+    if(!validateWeek())return;
+    if(a.open<0)a.open=0;
+    const ids=a.groups[a.open].ids;
+    if(!ids.includes(a.preview))a.preview=ids[0];
+  }
+  a.page=page;showEditor();
+}
+function planEditor(){
+  const {page,id}=planScreen;
+  return `<form id="cycleEditor" class="lifts cycle wizard" onsubmit="event.preventDefault();${page===2?'savePlan()':'moveEditor('+(page+1)+')'}">
+    <div class="between"><strong>${id?'Plan bearbeiten':'Neuer Trainingsplan'}</strong><button class="link-btn" type="button" onclick="planBack()">Abbrechen</button></div>
+    <div class="wizard-steps">${['System','Woche','Vorschau'].map((name,i)=>`<button type="button" ${i>page+1?'disabled':''} ${page===i?'aria-current="step"':''} class="${page>=i?'reached':''}" onclick="moveEditor(${i})">${page>i?'✓':i+1} · ${name}</button>`).join('')}</div>
+    ${[systemStep,weekStep,previewStep][page]()}
+    ${id&&page===0?'<button type="button" class="link-btn remove-lift" onclick="removePlan()">Plan löschen</button>':''}
+    <div class="workout-actions quick-entry">${page?'<button class="link-btn" type="button" onclick="moveEditor('+(page-1)+')">‹ Zurück</button>':'<small>Schritt 1 von 3</small>'}
+      <button type="submit" class="primary">${['Woche planen →','Vorschau →','Plan speichern'][page]}</button></div>
+  </form>`;
+}
+function savePlan(){
+  if(!validateWeek())return;
+  const a=planScreen,p=structuredClone(a.draft);
+  p.name=p.name.trim();
+  p.schedule=structuredClone(activeGroups());
+  p.lifts=structuredClone(usedLifts());
+  for(const l of p.lifts)l.days=p.schedule.filter(g=>g.ids.includes(l.id)).map(g=>g.day);
+  const previous=state.plans;
+  state.plans=previous.filter(item=>item.id!==p.id);
+  const index=previous.findIndex(item=>item.id===p.id);
+  state.plans.splice(index<0?previous.length:index,0,p);
+  if(!save()){state.plans=previous;return}
+  openPlan(p.id);
 }
 const systemNotes={
   linear:'Die Vorlage beginnt mit 5 × 5 bei 80 % des 1RM. Das Gewicht steigt, während die Wiederholungen sinken. Woche 6 ist eine leichtere Entlastungswoche.',
@@ -1722,7 +1988,7 @@ const systemNotes={
   custom:'Du bestimmst die Entwicklung selbst. Pro Woche legst du Sätze, Wiederholungen und den Prozentsatz des 1RM fest. Neue Wochen übernehmen zunächst die letzte Vorgabe.'
 };
 function systemInfo(p,expanded=false){
-  const changed=JSON.stringify(p.weeks)!==JSON.stringify(systems[p.system].weeks);
+  const changed=!!p.adjusted||JSON.stringify(p.weeks)!==JSON.stringify(systems[p.system].weeks);
   return `<details class="system-info" ${expanded?'open':''}><summary>${systems[p.system].title} · So funktioniert’s</summary>
     <p>${systemNotes[p.system]}</p><small>1RM bedeutet das Maximalgewicht für eine Wiederholung. Die App rundet auf den gewählten Gewichtsschritt. ${changed&&p.system!=='custom'?'Dein Wochenplan weicht von der Vorlage ab. Es gelten deine Werte.':''}</small></details>`;
 }
@@ -1747,18 +2013,18 @@ function planPage(){
   const allDone=statuses.every(s=>s==='done');
   return `<div class="cycle lifts"><button class="link-btn" onclick="planBack()">‹ Meine Trainingspläne</button>
     ${head(p.name,systems[p.system].title,`<button class="link-btn" onclick="editPlan('${p.id}')">Bearbeiten</button>`)}
-    <div class="day-pills">${daysOf(p).map(day=>`<button aria-pressed="${d===day}" onclick="selectPlanDay(${w},${day})">${dayName(day)}<small>${statusText[dayProgress(p,w,day).status]}</small></button>`).join('')}</div>
+    <div class="day-pills">${daysOf(p).map(day=>`<button aria-pressed="${d===day}" onclick="selectPlanDay(${w},${day})">${dayName(p,day)}<small>${statusText[dayProgress(p,w,day).status]}</small></button>`).join('')}</div>
     <section class="card">
       <div class="cycle-title"><div class="plan-exercise"><span aria-hidden="true">${exerciseLabel(ex(id))}</span><select aria-label="Übung im Plan" onchange="planScreen.lift=Number(this.value);render()">
         ${lifts.map((item,i)=>`<option value="${i}" ${i===planScreen.lift?'selected':''}>${esc(ex(item.id).name)} · ${esc(ex(item.id).equipment)}</option>`).join('')}
       </select></div><span class="tag">Woche ${w+1} / ${p.weeks.length}</span></div>
-      <small>${repsOnly(id)?'Ohne Gewicht':`1RM ${num(l.rm)} kg${paired(id)?' je Hantel':''}${base==='TM'?' · TM '+num(l.rm*.9)+' kg':''} · Rundung ${num(l.step)} kg`}</small>
+      <small>${repsOnly(id)?'Ohne Gewicht':`Maximum für 1 Wdh. ${num(l.rm)} kg${paired(id)?' je Hantel':''}${base==='TM'?' · TM '+num(l.rm*.9)+' kg':''} · Gewichtsschritt ${num(l.step)} kg`}</small>
       <div class="cycle-progress">${statuses.map((status,i)=>`<i class="${status} ${i===w?'selected':''}"></i>`).join('')}</div>
       ${blocks.length===1&&!repsOnly(id)?`<div class="cycle-pair"><div class="stat"><small>${paired(id)?'Je Hantel':'Gesamtgewicht'}</small><strong>${num(first.kg)} kg</strong><small>${loadHint(id,first.kg)}</small></div>
       <div class="stat"><small>Sätze × Wdh.</small><strong>${first.sets} × ${first.reps}${first.plus?'+':''}</strong><small>${num(first.pct)} % ${base}</small></div></div>`:planGoal(id,blocks)}
       ${w?`<small>Vorwoche · ${prescription(p,l,w-1).map(b=>(repsOnly(id)?'':num(b.kg)+' kg ')+ '('+b.sets+' × '+b.reps+(b.plus?'+':'')+')').join(' / ')}</small>`:''}
       ${entry.sets.length?`<div class="plan-actual"><small>${statusText[entry.status]}</small>${exerciseSummary(id,entry.sets)}</div>`:''}
-      ${l.system?systemInfo({...p,system:l.system,weeks:systems[l.system].weeks}):systemInfo(p)}
+      ${systemInfo({...p,system:systemOf(p,l),weeks:p.weeks.map((_,i)=>programWeek(p,l,i)),adjusted:l.adjusted})}
     </section>
     <section class="card cycle-weeks">
       <div class="week-row"><small>Woche</small><small>Sätze × Wdh.</small><small>${repsOnly(id)?'':'% '+base}</small><small>${repsOnly(id)?'':'Gewicht'}</small></div>
@@ -1770,10 +2036,10 @@ function planPage(){
          <b>${repsOnly(id)?'':items.map(b=>num(b.kg)+' kg').join('<br>')}</b></button>`;
       }).join('')}
     </section>
-    <section class="card"><h3>Woche ${w+1} · ${dayName(d)}</h3>
+    <section class="card"><h3>Woche ${w+1} · ${dayName(p,d)}</h3>
       ${progress.rows.map(dayComparison).join('')}
     </section>
-    ${ready?allDone?`<p class="pr">Alle Wochen abgeschlossen ✓</p><button class="primary quick-entry" onclick="repeatCycle('${p.id}')">Neuer Zyklus</button>`:`<button class="primary quick-entry" onclick="openPlan('${p.id}')">Zur offenen Einheit</button>`:`<button class="primary quick-entry" onclick="startWeek()">${dayName(d)} ${progress.status==='partial'?'fortsetzen':'starten'} →</button>`}
+    ${ready?allDone?`<p class="pr">Alle Wochen abgeschlossen ✓</p><button class="primary quick-entry" onclick="repeatCycle('${p.id}')">Neuer Zyklus</button>`:`<button class="primary quick-entry" onclick="openPlan('${p.id}')">Zur offenen Einheit</button>`:`<button class="primary quick-entry" onclick="startWeek()">${unitLabel(daysOf(p).indexOf(d))} ${progress.status==='partial'?'fortsetzen':'starten'} →</button>`}
   </div>`;
 }
 function startWeek(){
@@ -1785,7 +2051,7 @@ function startWeek(){
     return {id:r.lift.id,goals:r.goals,sets};
   });
   if(!exercises.length)return;
-  state.active={...newSession(),planId:p.id,planWeek:week,planDay:d,name:p.name+' · Woche '+(week+1)+' · '+dayName(d),exercises};
+  state.active={...newSession(),planId:p.id,planWeek:week,planDay:d,name:p.name+' · Woche '+(week+1)+' · '+dayName(p,d),exercises};
   focus=exercises[0].id;save();go('training');
 }
 function savedGoal(e){
