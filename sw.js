@@ -1,6 +1,6 @@
 /* Local-only PWA shell. Never caches training records or CSV backups. */
 const PREFIX = 'trainingslog-shell-v1:' + self.registration.scope;
-const CACHE = PREFIX + ':1.4.0';
+const CACHE = PREFIX + ':1.5.0';
 const INDEX = new URL('index.html', self.registration.scope).href;
 const ROOT = self.registration.scope;
 const CORE = ['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon.png'].map(path=>new URL(path,ROOT).href);
