@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.5.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101214"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
+<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.5.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101214"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
 <style>
 :root{color-scheme:dark;--bg:#101214;--panel:#191c1f;--panel2:#212528;--muted:#9ca5aa;--line:#2d3236;--text:#f2f4f3;--lime:#b7f46b;--dark:#18250e;--radius:17px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}button{border:0}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,40px);letter-spacing:-1.8px;line-height:1.12}h2{font-size:21px;letter-spacing:-.55px}h3{font-size:16px}small,.muted{color:var(--muted);font-size:14px}.shell{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:30px 18px;display:flex;flex-direction:column;gap:36px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.5px;font-size:21px}.mark{width:34px;height:34px;background:var(--lime);color:var(--dark);display:grid;place-items:center;border-radius:11px;font-weight:900;font-size:23px}.nav{display:flex;flex-direction:column;gap:6px}.nav button{background:transparent;color:var(--muted);display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:11px;text-align:left;font-weight:600}.nav button.active{background:#263321;color:var(--lime)}.nav .ico,.mobile-nav .ico{display:block;flex:none;width:24px;height:24px}.local{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px;color:var(--muted);font-size:13px}.local:before{content:'●';color:var(--lime);margin-right:8px}.main{max-width:1280px;width:100%;padding:35px 44px 60px;margin:auto;align-self:start}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:24px}.eyebrow{font-size:14px;color:var(--muted);margin-bottom:7px}.primary,.secondary,.danger,.icon-btn{min-height:44px;border-radius:12px;padding:10px 17px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:var(--lime);color:var(--dark)}.primary:hover{background:#c7ff85}.secondary{background:var(--panel2);border:1px solid var(--line)}.secondary:hover,.icon-btn:hover{border-color:#78826e}.danger{background:#402722;color:#ffb2a1}.icon-btn{background:transparent;border:1px solid var(--line);padding:8px 12px}.demo{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #49533d;background:#252d20;border-radius:12px;padding:10px 14px;margin-bottom:22px;color:#e3efd6;font-size:13px}.demo button{background:transparent;color:var(--lime);font-weight:700;text-decoration:underline;padding:5px;flex-shrink:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,335px);gap:20px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:21px;margin-bottom:16px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#212528;border-radius:12px;padding:12px;min-width:0}.stat strong{display:block;font-size:23px;letter-spacing:-.65px}.stat small{font-size:12px;display:block}.pr{color:var(--lime)}.chips{display:flex;gap:8px;overflow:auto;padding:3px 0 10px;margin:13px 0 5px}.chip{background:var(--panel2);border:1px solid var(--line);padding:10px 13px;border-radius:10px;white-space:nowrap;font-size:14px}.chip.active{background:#293824;border-color:#69854d;color:var(--lime);font-weight:700}.cardhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.tag{border-radius:6px;background:#293824;color:var(--lime);font-size:13px;padding:5px 9px;font-weight:700;white-space:nowrap}.section-title{margin:19px 0 11px}.set-row{display:grid;grid-template-columns:38px minmax(65px,1fr) minmax(65px,1fr) 41px 26px;gap:8px;align-items:center;padding:6px 0}.set-row.head{color:var(--muted);font-size:12px;font-weight:600}.number{font-weight:700;text-align:center;color:var(--muted)}input,select{width:100%;min-width:0;color:var(--text);background:#111416;border:1px solid var(--line);border-radius:9px;padding:11px 10px;min-height:43px}input[type=number]{appearance:textfield;text-align:center;font-weight:600}input::-webkit-inner-spin-button{appearance:none}.check{height:41px;width:41px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:19px}.check.checked{background:var(--lime);color:var(--dark);border-color:var(--lime);font-weight:bold}.remove{background:transparent;color:var(--muted);font-size:22px;padding:2px 0}.full{width:100%;margin-top:13px}.progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:15px 0 7px}.progress>div{height:100%;background:var(--lime);border-radius:9px}.exercise-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.exercise-row:last-child{border-bottom:0}.exercise-icon{width:42px;height:42px;flex-shrink:0;display:grid;place-items:center;background:#262d27;color:#b7d4a2;border-radius:11px;font-size:22px}.exercise-text{flex:1;min-width:0}.exercise-text strong{display:block;overflow:hidden;text-overflow:ellipsis}.exercise-text small{font-size:13px}.plus{width:37px;height:37px;border:1px solid var(--line);background:var(--panel2);border-radius:9px;font-size:22px;color:var(--lime)}.plus:disabled{color:#a4b29b}.link-btn{background:transparent;color:var(--lime);font-weight:700;padding:8px 0}.chartbox{margin-top:14px;position:relative}.chartbox canvas{width:100%;height:160px;display:block}.historyline{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.historyline:last-child{border-bottom:0}.empty{padding:28px 8px;text-align:center;color:var(--muted)}.empty strong{color:var(--text);font-size:17px}.empty p{margin:8px auto 14px;max-width:390px}.search{margin:14px 0;display:flex;gap:9px}.library-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.exercise-card{display:flex;flex-direction:column;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;text-align:left}.exercise-card:hover{border-color:#899a72}.exercise-card .row{display:flex;gap:12px;align-items:center}.exercise-card .record{border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between}.exercise-card .record strong{font-size:22px;color:var(--lime)}.session{margin-bottom:12px}.session .between{align-items:flex-start}.session-details{margin-top:10px;border-top:1px solid var(--line)}.settings{max-width:680px}.settings .card p{margin:8px 0 15px}.mobile-nav{display:none}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 18px;background:var(--lime);color:var(--dark);border-radius:12px;font-weight:700;z-index:100;box-shadow:0 8px 30px #0007;max-width:90vw}.modal-overlay{position:fixed;inset:0;background:#0009;z-index:99;display:flex;align-items:center;justify-content:center;padding:15px}.modal{background:var(--panel);border:1px solid var(--line);border-radius:20px;width:min(100%,500px);max-height:90vh;overflow:auto;padding:22px}.modal input,.modal select{margin:6px 0 15px}.modal label{font-weight:600;font-size:14px}.modal .between{margin-bottom:12px}.modal .actions{display:flex;gap:8px;justify-content:flex-end}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.back{margin-bottom:12px}.title-wrap{min-width:0}.title-wrap input{font-size:17px;font-weight:700;margin-top:8px}.badge-muted{padding:4px 8px;color:var(--muted);border:1px solid var(--line);border-radius:6px;font-size:13px}.right-head{margin-bottom:8px}.date-input{max-width:160px;font-size:14px}.hide{display:none!important}
 @media(max-width:1050px){.shell{grid-template-columns:195px 1fr}.main{padding:28px 25px}.layout{grid-template-columns:1fr}.rightcol{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rightcol .card{margin:0}}@media(max-width:680px){.shell{display:block}.sidebar{display:none}.main{padding:20px 14px 110px}.top{align-items:flex-start;margin-bottom:18px}.top .primary{padding:9px 12px;font-size:13px}.top h1{font-size:31px}.card{padding:16px;border-radius:15px}.rightcol{display:block}.rightcol .card{margin-bottom:14px}.demo{font-size:12px}.demo button{max-width:105px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#191c1ff5;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:50;justify-content:space-around}.mobile-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;color:var(--muted);font-size:12px;flex:1;padding:5px;min-height:49px}.mobile-nav button.active{color:var(--lime);font-weight:700}.library-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:10px 8px}.stat strong{font-size:21px}.set-row{grid-template-columns:30px minmax(50px,1fr) minmax(50px,1fr) 41px 22px;gap:6px}.toast{bottom:88px}.modal-overlay{align-items:flex-end;padding:10px}.modal{border-radius:20px 20px 12px 12px;max-height:85vh}.modal .exercise-row{padding:11px 0}.date-input{max-width:148px}.chartbox canvas{height:144px}}
@@ -50,7 +50,11 @@
 summary{cursor:pointer;color:var(--lime);font-size:14px;padding:8px 0}
 textarea{width:100%;min-height:90px;resize:vertical;background:var(--bg);color:inherit;font:16px system-ui;border:1px solid var(--line);border-radius:10px;padding:10px}
 .saved-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:#ced7ce}
-.edit-set{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start;margin-top:8px}
+.edit-set{display:grid;grid-template-columns:22px minmax(86px,1.4fr) minmax(54px,1fr) 40px;gap:6px;align-items:start;margin-top:8px}
+.edit-set.no-load{grid-template-columns:36px 1fr 40px}
+.edit-set .number{line-height:54px}
+.edit-set .icon-btn{margin-top:6px;width:40px;padding:0}
+#editForm .delete-entry{display:block;margin:12px auto 0;color:#ffaca1;min-height:44px}
 .template-start{background:none;border:0;color:inherit;text-align:left;flex:1;min-width:0;overflow-wrap:anywhere}
 .template-start small{display:block}
 .order-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}
@@ -711,23 +715,64 @@ function noteText(entry){
 function editEntry(sessionId,id){
   const session=state.sessions.find(s=>s.id===sessionId);
   const entry=session.exercises.find(e=>e.id===id);
-  modal(`<div class="between"><h2>${exerciseLabel(ex(id))}</h2><button class="icon-btn" onclick="closeModal()">×</button></div>
+  const draft=entry.sets.map(set=>({...set}));
+  const noLoad=repsOnly(id);
+  const rowClass=noLoad?'edit-set no-load':'edit-set';
+  modal(`<div class="between"><h2>${exerciseLabel(ex(id))}</h2><button class="icon-btn" aria-label="Schliessen" onclick="closeModal()">×</button></div>
     <form id="editForm"><label>Datum der Einheit<input type="date" required value="${esc(session.date)}"></label>
-    <div class="edit-set"><small>${repsOnly(id)?"Satz":paired(id)?"kg je Hantel":"Gewicht (kg)"}</small><small>Wdh.</small></div>
-    ${entry.sets.map((x,i)=>`<div class="edit-set">${repsOnly(id)?i+1:weightButtons(`<input aria-label="Gewicht Satz ${i+1}" type="number" inputmode="decimal" min="0" step="any" required value="${esc(x.kg)}">`,id,x.kg)}
-      <input aria-label="Wiederholungen Satz ${i+1}" required value="${esc(x.reps)}"></div>`).join('')}
-    ${noteField(entry)}<button class="primary full">Speichern</button></form>`);
-  document.getElementById('editForm').onsubmit=event=>{
-    event.preventDefault();
-    const form=event.currentTarget;
-    const sets=Array.from(form.querySelectorAll('.edit-set')).filter(row=>row.querySelector('input')).map((row,i)=>{
-      const kg=row.querySelector('[type=number]'),reps=row.lastElementChild;
-      return {...entry.sets[i],kg:kg?Number(kg.value):entry.sets[i].kg,reps:normReps(reps.value)};
+    <div class="${rowClass}"><small>Satz</small>${noLoad?'':paired(id)?'<small>kg je Hantel</small>':'<small>Gewicht (kg)</small>'}<small>Wdh.</small></div>
+    <div id="editRows"></div>
+    <button type="button" class="secondary full" id="addEditSet">+ Satz hinzufügen</button>
+    ${noteField(entry)}<button class="primary full">Speichern</button>
+    <button type="button" class="link-btn delete-entry">Eintrag löschen</button></form>`);
+  const form=document.getElementById('editForm'),rows=form.querySelector('#editRows');
+  function drawRows(){
+    rows.innerHTML=draft.map((x,i)=>`<div class="${rowClass}">
+      <span class="number">${i+1}</span>
+      ${weightButtons(`<input aria-label="Gewicht Satz ${i+1}" type="number" inputmode="decimal" min="0" step="any" required value="${esc(x.kg)}">`,id,x.kg)}
+      <input aria-label="Wiederholungen Satz ${i+1}" required value="${esc(x.reps)}">
+      <button type="button" class="icon-btn" data-remove="${i}" aria-label="Satz ${i+1} entfernen" ${draft.length===1?'disabled':''}>×</button></div>`).join('');
+  }
+  function readRows(){
+    Array.from(rows.children).forEach((row,i)=>{
+      const inputs=row.querySelectorAll('input');
+      if(!noLoad)draft[i].kg=inputs[0].value;
+      draft[i].reps=inputs[inputs.length-1].value;
     });
-    if(sets.length!==entry.sets.length||sets.some(x=>x.reps===null))return toast('Bitte Wiederholungen prüfen.');
+  }
+  drawRows();
+  rows.onclick=event=>{
+    const button=event.target.closest('[data-remove]');
+    if(!button||draft.length===1)return;
+    readRows();
+    draft.splice(Number(button.dataset.remove),1);
+    drawRows();
+  };
+  form.querySelector('#addEditSet').onclick=()=>{
+    readRows();
+    const previous=draft.at(-1);
+    draft.push({id:uid(),kg:noLoad?0:previous.kg,reps:previous.reps,done:true});
+    drawRows();
+    rows.lastElementChild.scrollIntoView({block:'nearest'});
+  };
+  form.querySelector('.delete-entry').onclick=()=>{
+    const only=session.exercises.length===1;
+    const message=only?'Damit wird die gesamte Einheit gelöscht.':'Die übrigen Übungen bleiben erhalten.';
+    if(!confirm(`${ex(id).name} (${ex(id).equipment}) vom ${fmt(session.date)} mit allen Sätzen löschen? ${message}`))return;
+    if(only){
+      state.sessions=state.sessions.filter(s=>s!==session);
+      expanded.delete(sessionId);
+    }else session.exercises=session.exercises.filter(e=>e!==entry);
+    save();closeModal();render();if(!storageError)toast('Eintrag gelöscht');
+  };
+  form.onsubmit=event=>{
+    event.preventDefault();
+    readRows();
+    const sets=draft.map(x=>({...x,kg:Number(x.kg),reps:normReps(x.reps)}));
+    if(sets.some(x=>x.reps===null))return toast('Bitte Wiederholungen prüfen.');
     session.date=form.querySelector('[type=date]').value;
     entry.sets=sets;entry.note=form.querySelector('textarea').value;
-    save();closeModal();render();toast('Eintrag aktualisiert');
+    save();closeModal();render();if(!storageError)toast('Eintrag aktualisiert');
   };
 }
 // Each pictogram uses a head, torso, limbs and highlighted equipment.
