@@ -4,6 +4,12 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.10.0 · 27. Dezember 2026
+
+- Verfügbare Hantelscheiben unter Einstellungen → Training auswählen. Scheiben von 5 bis 20 kg haben denselben Durchmesser und unterschiedliche Dicken. Die Beladung verwendet möglichst wenige Scheiben pro Seite.
+- In der Übungsliste den letzten Eintrag und den Rekord direkt vergleichen. Über das Plus einen Wert nachtragen.
+- Die Zurück-Taste schliesst offene Dialoge und führt aus Übungsdetails und Trainingsplänen eine Ebene zurück. Suche, Filter und Scrollposition der Übungsliste bleiben erhalten.
+
 ## 1.9.0 · 27. Dezember 2026
 
 - Kompakte Satzzeilen mit Gewichtseinheit und gemeinsamer Aktionsleiste für neue Sätze und den Trainingsabschluss.
