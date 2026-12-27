@@ -37,6 +37,14 @@ Im laufenden Training lassen sich Karten über **Reihenfolge** am Griff ziehen o
 
 Einträge lassen sich im Verlauf und in der Übungsansicht bearbeiten. Eine Datumsänderung gilt für die ganze Einheit. Die Notiz gehört zur Übung in dieser Einheit. Bilder in der Übungsansicht wechseln oder entfernen. Die Piktogramme sind offline verfügbar.
 
+## Trainingspläne
+
+Unter **Training → Meine Trainingspläne → Neuer Trainingsplan** einen Namen und ein System wählen. «So funktioniert’s» erklärt die Vorgaben. Übungen in gewünschter Reihenfolge hinzufügen. Pro Übung sind das Maximalgewicht für eine Wiederholung (1RM) und ein Rundungsschritt einstellbar. Bei Kurzhanteln gilt der Wert pro Hantel. «Anderes» übernimmt nur Sätze und Wiederholungen.
+
+Die lineare Vorlage und das wöchentliche 5×5 sind anpassbare Beispiele. Die [5/3/1-Vorlage nach Jim Wendler](https://t-nation.com/t/5-3-1-how-to-build-pure-strength/281694) enthält die Hauptsätze einschliesslich der leichteren vierten Woche. Grundlage sind 90 % des 1RM. Plus-Sätze starten mit der Mindestanzahl, die tatsächliche Wiederholungszahl lässt sich im Training ändern.
+
+Jede Woche ist eine gemeinsame Vorgabe für die ausgewählten Übungen. Beim Start lädt die App die noch offenen Übungen. Eine Übung zählt als absolviert, sobald mindestens ein Satz gespeichert wurde. Nach Abschluss aller Übungen springt die Ansicht zur nächsten offenen Woche. Die Zuordnung hängt an den gespeicherten Einträgen. Ein gelöschter Eintrag kann daher eine Woche wieder öffnen. «Neuer Zyklus» kopiert den abgeschlossenen Plan mit neuer Kennung. Pläne, Vorgaben und Fortschritt sind im vollständigen JSON-Backup enthalten.
+
 ## Verlauf und Geräte
 
 Im Verlauf bleiben Übung und aktueller Wert beim seitlichen Scrollen sichtbar. Langes Drücken auf einen Übungsnamen schaltet den Favoritenstatus um. Die markierten Übungen erscheinen oben mit einem grünen Strich. Antippen öffnet die Kurve mit einer weiteren Möglichkeit zum Markieren. Einzelne Werte lassen sich durch Antippen bearbeiten.
