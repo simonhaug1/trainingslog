@@ -4,6 +4,12 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.8.0 · 27. Dezember 2026
+
+- Blaue Trainingsansicht mit Übungswechsel über Tabs und direkter Eingabe pro Satz.
+- Beladung der Langhantel pro Seite für den ausgewählten Satz anzeigen. Bei Kurzhanteln zählt das Gewicht je Hantel, bei «Anderes» die Anzahl Wiederholungen.
+- Hell und Dunkel direkt im Training wechseln. Die automatische Darstellung bleibt in den Einstellungen verfügbar.
+
 ## 1.7.0 · 27. Dezember 2026
 
 - Helle oder dunkle Darstellung wählen oder dem Gerät folgen. Diagramme und Tabellen übernehmen den gewählten Modus.
