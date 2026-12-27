@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="icons/icon-192.png" width="88" height="88" alt="">
+  <img src="icons/icon-192-blue.png" width="88" height="88" alt="">
 </p>
 <h1 align="center">Trainingslog</h1>
 <p align="center">Krafttraining planen, Sätze erfassen und Fortschritte vergleichen. Auch offline.</p>
 <p align="center">
-  <img alt="Version 1.8.0" src="https://img.shields.io/badge/Version-1.8.0-143dcc?style=flat-square">
+  <img alt="Version 1.9.0" src="https://img.shields.io/badge/Version-1.9.0-143dcc?style=flat-square">
 </p>
 
 <p align="center"><strong><a href="https://simonhaug1.github.io/trainingslog/">Trainingslog öffnen →</a></strong><br>Kostenlos · Ohne Anmeldung · Ohne Werbung</p>
@@ -21,7 +21,10 @@
 
 1. Tippe auf **+ Heutiges Training** und wähle deine Übungen.
 2. Trage Gewicht und Wiederholungen ein. Bei Langhanteln siehst du, welche Scheiben du pro Seite brauchst.
-3. Hake erledigte Sätze ab und tippe auf **Training abschliessen**. Nur abgehakte Sätze zählen für den Verlauf.
+3. Hake erledigte Sätze ab. **+ Satz** übernimmt die letzten Werte. Zum Entfernen halte die Satznummer gedrückt.
+4. Tippe auf **Training abschliessen**. Nur abgehakte Sätze zählen für den Verlauf.
+
+Über **⋯** kannst du Übungen hinzufügen, die Reihenfolge ändern oder das Training als Vorlage speichern. Das Notizsymbol öffnet die Notiz zur aktuellen Übung.
 
 Unter **Training** findest du Vorlagen und mehrwöchige Pläne für 5 × 5, 5/3/1 oder eine eigene Progression. Im **Verlauf** öffnet ein Tipp auf den Übungsnamen die Fortschrittskurve.
 

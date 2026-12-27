@@ -4,6 +4,12 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.9.0 · 27. Dezember 2026
+
+- Kompakte Satzzeilen mit Gewichtseinheit und gemeinsamer Aktionsleiste für neue Sätze und den Trainingsabschluss.
+- Satznummer gedrückt halten oder das Trainingsmenü öffnen, um einen Satz zu entfernen. Notizen sind direkt über das Symbol im Training erreichbar.
+- Neue Scheibendarstellung, übersichtlichere Übungsliste, lokal eingebundene Schrift Barlow und neue Dateinamen für die blauen App-Icons.
+
 ## 1.8.0 · 27. Dezember 2026
 
 - Blaue Trainingsansicht mit Übungswechsel über Tabs und direkter Eingabe pro Satz.

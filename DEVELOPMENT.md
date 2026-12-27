@@ -21,6 +21,7 @@ Der Service Worker benötigt HTTPS oder eine lokale Entwicklungsadresse wie `loc
 | `index.html` | Oberfläche, Styles, Trainingslogik, lokaler Zustand, Import und Export |
 | `manifest.webmanifest` | App-Name, Startadresse, Anzeigemodus und Icons |
 | `sw.js` | Offline-Cache und Aktualisierung der App-Dateien |
+| `fonts/` | Barlow Latin (400, 600, 700, 800) von [Fontsource 5.2.6](https://www.npmjs.com/package/@fontsource/barlow/v/5.2.6), [SIL Open Font License](fonts/OFL.txt) |
 | `icons/` | App-Icons für verschiedene Bildschirmgrössen |
 | `docs/screenshots/` | Bilder für das README mit fiktiven Trainingsdaten |
 | `.nojekyll` | Statische Veröffentlichung ohne Jekyll-Verarbeitung |
