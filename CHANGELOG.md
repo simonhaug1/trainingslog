@@ -1,0 +1,45 @@
+# Änderungsverlauf
+
+[Trainingslog](README.md) · [Entwicklung](DEVELOPMENT.md)
+
+Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
+
+## [1.6.0](https://github.com/simonhaug1/trainingslog/commit/00ff840) · 27. Dezember 2026
+
+- Mehrere Trainingspläne mit eigenen Übungen, Maximalgewichten und Rundungsschritten speichern.
+- Zwischen linearer Progression, wöchentlichem 5×5, 5/3/1 und einem eigenen Plan wählen.
+- Offene Übungen einer Woche fortsetzen und nach Abschluss einen neuen Zyklus beginnen. Das JSON-Backup enthält Pläne und Fortschritt.
+
+## [1.5.1](https://github.com/simonhaug1/trainingslog/commit/82b0c23) · 27. Dezember 2026
+
+- Sätze in abgeschlossenen Einheiten hinzufügen oder entfernen. Einzelne Übungseinträge nach Bestätigung löschen.
+
+## [1.5.0](https://github.com/simonhaug1/trainingslog/commit/74024db) · 27. Dezember 2026
+
+- Persönliche Rekorde in Tabelle und Kurve hervorheben. Die optionale Konfetti-Animation lässt sich in den Einstellungen deaktivieren.
+- Letzten Satz übernehmen und wichtige Trainingsaktionen auf dem Smartphone unten rechts erreichen.
+
+## [1.4.0](https://github.com/simonhaug1/trainingslog/commit/127078f) · 27. Dezember 2026
+
+- Tabellenverlauf mit Datumsspalten, fixierten Spalten und Favoriten eingeführt.
+- Gleiche Sätze auf Übungskarten zusammengefasst und die Last je Langhantelseite ergänzt.
+- Trainingsvorlagen direkt erstellen und beim Backup zwischen JSON und CSV wählen.
+
+## [1.3.0](https://github.com/simonhaug1/trainingslog/commit/efa0bea) · 26. Dezember 2026
+
+- Kettlebell ergänzt, Kurzhantelsumme berechnet und die Eingabe für «Anderes» auf Sätze und Wiederholungen reduziert.
+- Entwicklung je Übung als Kurve mit Vergleich zur vorherigen Einheit dargestellt.
+
+## [1.2.1](https://github.com/simonhaug1/trainingslog/commit/021d7b9) · 26. Dezember 2026
+
+- «Wert eintragen» auf dem Smartphone unten rechts platziert.
+
+## [1.2.0](https://github.com/simonhaug1/trainingslog/commit/6eb04b0) · 26. Dezember 2026
+
+- Vollständige JSON-Sicherung, monatliche Erinnerung und manuelle Updateprüfung eingeführt.
+- Vorlagen, Übungsbilder, Notizen, Gewichtstasten und eine veränderbare Übungsreihenfolge ergänzt.
+
+## Erste Fassungen · 26. Dezember 2026
+
+- [Trainingskarten und Gerätevarianten](https://github.com/simonhaug1/trainingslog/commit/a44a993) mit Grundübungen und Wiederholungsauswahl.
+- [Erste PWA](https://github.com/simonhaug1/trainingslog/commit/aef0daf) mit lokaler Speicherung, Offline-Funktion und CSV-Backup.
