@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.11.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
+<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.12.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
 <style>
 @font-face{font-family:Barlow;src:url('./fonts/barlow-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url('./fonts/barlow-600.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -477,6 +477,34 @@ input[type=number],.log-grid,.weight-control{font-variant-numeric:tabular-nums l
 .wizard .week-row{border-bottom:1px solid var(--line);border-radius:0;font-size:14px;grid-template-columns:32px 1.4fr 1fr 1.25fr}
 .wizard .workout-actions small{font-size:13px}
 @media(max-width:360px){.system-options button{gap:6px;padding:10px 8px}.system-options strong{font-size:15px}}
+.strength{margin:12px 0 18px;min-width:0}
+.metric-tabs,.rep-records{display:flex;background:var(--panel);border:1px solid var(--line);padding:3px;border-radius:12px;overflow-x:auto}
+.metric-tabs button,.rep-records button{flex:1;font-weight:600;min-height:44px;background:none;padding:5px}
+.metric-tabs button[aria-pressed=true]{background:var(--cobalt);color:white;border-radius:9px}
+.strength-chart{background:linear-gradient(135deg,#143dcc,#102fb0);padding:15px 12px 0;border-radius:16px;color:white;margin:12px 0 6px}
+.strength-chart small{color:#e0ebff;font-size:12px}
+.strength-chart strong{font-size:clamp(23px,7vw,32px);letter-spacing:-.6px}
+.strength-chart .between{flex-wrap:wrap}
+.strength-plot{margin:10px 0 4px 42px;height:160px;position:relative}
+.strength-plot>span{position:absolute;left:0;width:100%;height:1px;background:#ffffff36;text-indent:-42px;font-size:11px;line-height:1px;color:#e0ebff}
+.strength-plot button{position:absolute;top:0;height:100%;transform:translateX(-50%);display:flex;align-items:end;justify-content:center;background:none;font-size:11px;padding:0 0 6px}
+.strength-plot button[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px;font-weight:bold}
+.strength-plot i{position:absolute;left:50%;transform:translate(-50%,-50%)}
+.strength-plot i:empty{width:8px;height:8px;border-radius:50%;background:white}
+.strength-plot [aria-pressed=true] i:empty{width:13px;height:13px;background:#ffbb56;border:2px solid white}
+.strength-chart button{color:white;outline-color:white}
+.picked{border-top:1px solid #ffffff45;padding:9px 0}
+.picked>div{flex:1;text-align:center}
+.picked>button{background:none;font-size:26px;width:44px;min-height:44px}
+.picked b,.rep-records b{font-size:17px}
+.strength h3{margin:17px 0 8px;font-size:16px}
+.rep-records button{min-width:52px;padding:5px 2px}
+.rep-records button small{font-size:12px}
+.exercise-tools summary{cursor:pointer;color:var(--accent);padding:10px 0;font-weight:600}
+.rep-records small{display:block;white-space:nowrap}
+.rep-records button+button{border-left:1px solid var(--line)}
+.max-hint{background:var(--soft);border-radius:10px;padding:9px 12px}
+.max-hint button{display:block}
 </style></head><body><div id="saveWarning" role="alert" hidden><span></span><button class="secondary" onclick="fullBackup()">JSON sichern</button></div><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark"><svg width="26" height="22" viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="M0 17 7 3h6L6 17zm7 4L17 1h6L13 21zm9 0 7-14h5l-7 14z"/></svg></div>Trainingslog</div><nav class="nav" id="desktopNav"></nav><div class="local">Lokal gespeichert</div></aside><main class="main" id="main"></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Navigation"></nav><div id="modalRoot"></div><div id="toastRoot" role="status"></div>
 <script>
 'use strict';
@@ -697,7 +725,90 @@ function setupHistoryTable(){
 function chartValue(id,sets,compact){
   return peakValue(id,sets)/(compact&&paired(id)?2:1);
 }
+// Brzycki uses one completed set. Ranges have no exact rep count.
+function strengthValue(s){
+  const r=Number(s.reps);
+  return Number.isInteger(r)&&r>=1&&r<=12&&s.kg>0?Number(s.kg)*36/(37-r):null;
+}
+function suggestedMax(id){
+  if(repsOnly(id))return null;
+  let best=null;
+  for(const l of logs(id)){
+    if(l.session.demo)continue;
+    for(const s of l.sets){
+      const value=strengthValue(s);
+      if(value>(best?.value??0))best={value,s,date:l.session.date};
+    }
+  }
+  if(!best)return null;
+  const rm=Math.round(best.value*10)/10;
+  return rm>0&&rm<=9999?{...best,rm}:null;
+}
+function maxHint(id,index){
+  const hint=suggestedMax(id);
+  if(!hint)return '';
+  return `<div class="max-hint"><small>Höchste Schätzung aus ${num(hint.s.kg)} kg × ${hint.s.reps} Wdh. am ${fmt(hint.date)}${paired(id)?' · je Hantel':''}</small>
+    <button type="button" class="link-btn" onclick="planScreen.draft.lifts[${index}].rm=${hint.rm};this.closest('.lift-fields').querySelector('input').value=${hint.rm}">${num(hint.rm)} kg übernehmen</button></div>`;
+}
+function trendMetric(id,sets,mode){
+  if(mode===1)return peakValue(id,sets);
+  if(mode===2)return sets.every(s=>Number.isInteger(Number(s.reps)))?sets.reduce((sum,s)=>sum+score(id,s)*Number(s.reps),0):null;
+  const max=sets.reduce((v,s)=>Math.max(v,strengthValue(s)||0),0);
+  return max?Math.round(max*10)/10:null;
+}
+function trendClick(button,mode,index,offset){
+  const root=button.closest('.strength');
+  const key=button.dataset.key;
+  root.innerHTML=strengthBody(root.dataset.id,mode,index,offset);
+  root.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
+}
+function strengthBody(id,mode=0,index=0,offset=0){
+  const list=logs(id),log=list[index],factor=paired(id)?2:1;
+  const metricAt=i=>list[i]?trendMetric(id,list[i].sets,mode):null;
+  const value=metricAt(index),prev=metricAt(index+1);
+  const delta=value==null||prev==null?null:Number((value-prev).toFixed(2));
+  const unit=paired(id)&&mode!==2?' kg je Hantel':' kg';
+  const format=v=>v===null?'–':num(v/(mode===1?factor:1));
+  const start=Math.max(0,Math.min(offset,list.length-5)),count=Math.min(5,list.length);
+  const points=Array.from({length:count},(_,j)=>({i:start+count-1-j,x:(j+.5)*100/count,v:metricAt(start+count-1-j)}));
+  const values=points.map(p=>p.v).filter(v=>v!==null);
+  const high=Math.max(...values,1),low=mode===2?0:Math.min(...values,high);
+  const raw=Math.max((high-low)/4,high*.025,mode===1&&paired(id) ? .02 : .01),power=10**Math.floor(Math.log10(raw));
+  const step=([1,2,2.5,5,10].find(n=>n*power>=raw)||10)*power;
+  const floor=Math.max(0,Math.floor(low/step)*step-(low===high?2*step:0)),ticks=Math.max(4,Math.ceil((high-floor)/step));
+  const y=v=>120-(v-floor)*108/(ticks*step);
+  const action=(key,m,i,o)=>`data-key="${key}" onclick="trendClick(this,${m},${i},${o})"`;
+  const records=new Map();
+  list.forEach((l,i)=>l.sets.forEach(s=>{
+    const r=Number(s.reps);
+    if(Number.isInteger(r)&&r>0&&Number(s.kg)>(records.get(r)?.kg??-1))records.set(r,{kg:Number(s.kg),i});
+  }));
+  const mark=points.find(p=>p.i===index);
+  const lines=points.map((p,j)=>{
+    const a=points[j-1];
+    if(!a||a.v===null||p.v===null)return '';
+    return `<path d="M${a.x} ${y(a.v)} L${p.x} ${y(p.v)} V126 H${a.x}Z" fill="url(#fade-${id})"/><path d="M${a.x} ${y(a.v)} L${p.x} ${y(p.v)}" stroke="white" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+  }).join('');
+  return `<div class="metric-tabs">${['Kraft','Gewicht','Volumen'].map((name,m)=>`<button ${action('m'+m,m,index,start)} aria-pressed="${m===mode}">${name}</button>`).join('')}</div>
+    <div class="strength-chart">
+      <div aria-live="polite">${['Geschätzte Maximalkraft (e1RM)','Höchstes Gewicht','Gesamtvolumen'][mode]}
+      <div class="between"><strong>${value===null?'–':format(value)+unit}</strong><small>${delta===null?'':(delta>0?'↗ +':delta<0?'↘ −':'')+format(Math.abs(delta))+' kg zum letzten Mal'}</small></div></div>
+      <div class="strength-plot">
+        ${Array.from({length:ticks+1},(_,i)=>`<span style="top:${y(floor+i*step)}px">${format(floor+i*step)}</span>`).join('')}
+        <svg width="100%" height="132" viewBox="0 0 100 132" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="fade-${id}" x2="0" y2="1"><stop stop-color="#abcaff" stop-opacity=".42"/><stop offset="1" stop-color="#abcaff" stop-opacity="0"/></linearGradient></defs>
+        ${lines}<path stroke="#ffffff99" stroke-dasharray="3 3" vector-effect="non-scaling-stroke" d="M${mark.x} 4V130"/></svg>
+        ${points.map(p=>`<button ${action('p'+p.i,mode,p.i,start)} aria-label="${fmt(list[p.i].session.date)}, ${p.v===null?'kein Wert':format(p.v)+unit}" aria-pressed="${p.i===index}" style="left:${p.x}%;width:${100/count}%"><i style="top:${p.v===null?120:y(p.v)}px">${p.v===null?'–':''}</i>${fmt(list[p.i].session.date).slice(0,5)}</button>`).join('')}
+      </div>
+      <div class="between picked">${list.length>5?`<button aria-label="Älter" ${action('older',mode,index+1,index===start+count-1?start+1:start)} ${index===list.length-1?'disabled':''}>‹</button>`:''}
+      <div><small>${fmt(log.session.date)}</small>${groupedSets(log.sets).map(s=>`<div><b>${paired(id)?'2 × ':''}${num(s.kg)} kg</b> <small>(${s.n} × ${esc(s.reps)})</small></div>`).join('')}</div>
+      ${list.length>5?`<button aria-label="Neuer" ${action('newer',mode,index-1,index===start?start-1:start)} ${index===0?'disabled':''}>›</button>`:''}</div>
+    </div>
+    ${mode===0?'<small>Brzycki · Bester Satz mit 1–12 genauen Wdh. Die Schätzung ist bei hoher Anstrengung am aussagekräftigsten.</small>':mode===2?'<small>Summe aller Sätze mit Gewicht × Wdh. · Keine Berechnung bei Wiederholungsbereichen.</small>':''}
+    ${records.size?`<h3>Persönliche Rekorde <small>in${unit}</small></h3><div class="rep-records">${[...records].sort(([a],[b])=>a-b).map(([r,b])=>`<button ${action('r'+r,mode,b.i,b.i-2)}><small>${r} Wdh.</small><b>${num(b.kg)}</b></button>`).join('')}</div>`:''}`;
+}
 function chart(id,compact=false){
+  if(!repsOnly(id)&&logs(id).length)return `<div class="strength" data-id="${id}">${strengthBody(id)}</div>`;
   const list=logs(id).slice(0,compact?5:10);
   const value=l=>chartValue(id,l.sets,compact);
   if(!list.length)return '<div class="empty">Noch keine Einträge vorhanden.</div>';
@@ -1220,7 +1331,7 @@ if(!a)return top+nextTraining()+`<section class="card today-start start-action">
     </div></div>`;
 }
 function cancelWorkout(){if(confirm('Aktuelles, noch nicht abgeschlossenes Training verwerfen?')){state.active=null;focus='';save();render()}}
-function exercises(){if(detail){const e=ex(detail);return `<button class="secondary back" onclick="leaveDetail()">‹ ${detailParent?.view==='training'?'Zum Training':'Alle Übungen'}</button>`+head(e.name,'Übung',`<button class="primary quick-entry" onclick="directEntry('${e.id}')">+ Wert eintragen</button>`,e.equipment)+`<div class="layout"><div><button class="link-btn favorite-link" onclick="pinExercise('${e.id}')">${e.favorite?'Aus Favoriten entfernen':'Als Favorit markieren'}</button><div class="image-choice">${picture(pictureIndex(e))}<button class="secondary" onclick="changePicture('${e.id}')">Bild auswählen oder ändern</button></div><section class="card">${exerciseStats(e.id)}</section><section class="card"><h2>Entwicklung</h2>${chart(e.id,true)}</section><section class="card"><h2>Einträge <small>· Sätze × Wdh.</small></h2>${historyLines(e.id,Infinity)}</section></div></div>`}
+function exercises(){if(detail){const e=ex(detail);return `<button class="secondary back" onclick="leaveDetail()">‹ ${detailParent?.view==='training'?'Zum Training':'Alle Übungen'}</button>`+head(e.name,'Übung',`<button class="primary quick-entry" onclick="directEntry('${e.id}')">+ Wert eintragen</button>`,e.equipment)+`<div class="layout"><div style="min-width:0">${repsOnly(e.id)?`<section class="card"><h2>Entwicklung</h2>${chart(e.id,true)}</section>`:chart(e.id,true)}<details class="exercise-tools"><summary>Favorit, Bild und Rekord</summary><button class="link-btn favorite-link" onclick="pinExercise('${e.id}')">${e.favorite?'Aus Favoriten entfernen':'Als Favorit markieren'}</button><div class="image-choice">${picture(pictureIndex(e))}<button class="secondary" onclick="changePicture('${e.id}')">Bild auswählen oder ändern</button></div><section class="card">${exerciseStats(e.id)}</section></details><section class="card"><h2>Einträge <small>· Sätze × Wdh.</small></h2>${historyLines(e.id,Infinity)}</section></div></div>`}
   return '<div class="exercise-library">'+head('Übungen','',`<button class="secondary" onclick="newExercise()">+ Übung</button>`)+demoBanner()+`
     <div class="search"><input id="exerciseSearch" type="search" aria-label="Übung suchen" placeholder="Übung suchen" value="${esc(query)}" oninput="query=this.value;renderLibrary()"></div>
     ${exerciseFilters()}
@@ -1799,7 +1910,7 @@ function addPlanLift(id,i){
   if(!id)return;
   const a=planScreen,g=a.groups[i];
   if(g.ids.includes(id))return;
-  if(!a.draft.lifts.some(l=>l.id===id))a.draft.lifts.push({id,rm:0,step:paired(id)?1:2.5});
+  if(!a.draft.lifts.some(l=>l.id===id))a.draft.lifts.push({id,rm:suggestedMax(id)?.rm??0,step:paired(id)?1:2.5});
   g.ids.push(id);a.expanded=id;render();
   const input=main.querySelector('.lift-fields input');
   if(input&&!input.value)input.focus();
@@ -1829,7 +1940,7 @@ function liftFields(p,l,i){
     ${repsOnly(l.id)?'<small>Nur Sätze und Wiederholungen</small>':`<div class="cycle-pair">
       <label>Max. für 1 Wdh. (kg)${paired(l.id)?' je Hantel':''}<input type="number" required inputmode="decimal" min="0.01" max="9999" step="any" value="${l.rm||''}" oninput="${path}.rm=Number(this.value)"></label>
       <label>Gewichtsschritt<select onchange="${path}.step=Number(this.value)">${[0.5,1,1.25,2,2.5,4,5].map(v=>`<option value="${v}" ${v===l.step?'selected':''}>${num(v)} kg</option>`).join('')}</select></label>
-    </div><small>${ex(l.id).equipment==='Langhantel'?'Gesamtgewicht inklusive '+num(barWeight())+' kg Stange.':'Gib dein Maximum für eine Wiederholung ein.'}</small>`}
+    </div>${maxHint(l.id,index)}<small>${ex(l.id).equipment==='Langhantel'?'Gesamtgewicht inklusive '+num(barWeight())+' kg Stange.':'Gib dein Maximum für eine Wiederholung ein.'}</small>`}
     <label>Trainingssystem<select onchange="overrideSystem(this,${index})"><option value="">Wie im Plan · ${systems[p.system].title}</option>
       ${Object.entries(systems).filter(([k])=>k!=='custom').map(([k,v])=>`<option value="${k}" ${l.system===k?'selected':''}>${v.title}</option>`).join('')}</select></label>
     ${cycleWarning(p,l)}

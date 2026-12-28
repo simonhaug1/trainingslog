@@ -4,6 +4,11 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.12.0 · 28. Dezember 2026
+
+- In den Übungsdetails und im Verlauf zwischen geschätzter Maximalkraft, Höchstgewicht und Trainingsvolumen wechseln. Datenpunkte und Rekorde pro Wiederholungszahl öffnen die zugehörige Einheit in der Kurve.
+- Für neue Planübungen wird die höchste Brzycki-Schätzung aus eigenen Sätzen mit 1 bis 12 Wiederholungen vorgeschlagen. Gespeicherte Maximalwerte bleiben erhalten.
+
 ## 1.11.0 · 27. Dezember 2026
 
 - Der Planassistent führt durch Systemwahl, Wochenplanung und Vorschau. Trainings sind nummeriert und können optional einen Wochentag erhalten.
