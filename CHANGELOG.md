@@ -4,6 +4,10 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.14.0 · 28. Dezember 2026
+
+- Ausgefüllte Gerätesymbole ersetzen die manuelle Bildauswahl. Neue und bestehende Übungen erhalten das Symbol ihres Geräts automatisch. Ältere Backups mit Bildauswahl bleiben lesbar.
+
 ## 1.13.0 · 28. Dezember 2026
 
 - Die Verlaufstabelle zeigt pro Übung eine Minikurve für bis zu zehn Einheiten und einen Vergleich mit dem letzten Training. Der Zeitraum lässt sich auf vier Wochen, drei Monate oder ein Jahr begrenzen.
