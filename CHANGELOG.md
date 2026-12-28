@@ -4,6 +4,13 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.15.0 · 28. Dezember 2026
+
+- Im aktiven Training horizontal zwischen Übungen wischen oder die bisherigen Reiter verwenden.
+- Pro Satz optional die verbleibenden Wiederholungen (RIR) angeben. JSON und CSV enthalten die Angaben auch nach dem Export.
+- Ausserhalb von Plänen nach zwei gleichen Einheiten den nächsten Gewichtsschritt für offene Sätze vorschlagen. Bei Langhanteln werden die verfügbaren Scheiben berücksichtigt.
+- In der Verlaufstabelle steht das Gerätesymbol neben der Minikurve. Der Gerätename bleibt für Screenreader erhalten.
+
 ## 1.14.0 · 28. Dezember 2026
 
 - Ausgefüllte Gerätesymbole ersetzen die manuelle Bildauswahl. Neue und bestehende Übungen erhalten das Symbol ihres Geräts automatisch. Ältere Backups mit Bildauswahl bleiben lesbar.
