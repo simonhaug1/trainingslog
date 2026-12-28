@@ -4,6 +4,11 @@
 
 Die Einträge folgen den Commits auf `main`. Zwischenstände, die gemeinsam veröffentlicht wurden, stehen unter der jeweiligen App-Version.
 
+## 1.13.0 · 28. Dezember 2026
+
+- Die Verlaufstabelle zeigt pro Übung eine Minikurve für bis zu zehn Einheiten und einen Vergleich mit dem letzten Training. Der Zeitraum lässt sich auf vier Wochen, drei Monate oder ein Jahr begrenzen.
+- Gewicht, Kraft und Volumen stehen in Tabelle und Kurven in derselben Reihenfolge. Die Kurve im Verlauf übernimmt die gewählte Kennzahl.
+
 ## 1.12.0 · 28. Dezember 2026
 
 - In den Übungsdetails und im Verlauf zwischen geschätzter Maximalkraft, Höchstgewicht und Trainingsvolumen wechseln. Datenpunkte und Rekorde pro Wiederholungszahl öffnen die zugehörige Einheit in der Kurve.

@@ -4,7 +4,7 @@
 <h1 align="center">Trainingslog</h1>
 <p align="center">Krafttraining planen, Sätze erfassen und Fortschritte vergleichen. Auch offline.</p>
 <p align="center">
-  <img alt="Version 1.12.0" src="https://img.shields.io/badge/Version-1.12.0-143dcc?style=flat-square">
+  <img alt="Version 1.13.0" src="https://img.shields.io/badge/Version-1.13.0-143dcc?style=flat-square">
 </p>
 
 <p align="center"><strong><a href="https://simonhaug1.github.io/trainingslog/">Trainingslog öffnen →</a></strong><br>Kostenlos · Ohne Anmeldung · Ohne Werbung</p>

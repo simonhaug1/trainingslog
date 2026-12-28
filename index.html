@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.12.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
+<html lang="de-CH"><head><meta charset="UTF-8"><meta name="app-version" content="1.13.0"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0e1118"><meta name="description" content="Dein lokales Trainingstagebuch mit Übungsübersicht, persönlichen Rekorden und CSV-Backup."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192-blue.png"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-blue.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trainingslog</title>
 <style>
 @font-face{font-family:Barlow;src:url('./fonts/barlow-400.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:Barlow;src:url('./fonts/barlow-600.woff2') format('woff2');font-weight:600;font-display:swap}
@@ -505,6 +505,16 @@ input[type=number],.log-grid,.weight-control{font-variant-numeric:tabular-nums l
 .rep-records button+button{border-left:1px solid var(--line)}
 .max-hint{background:var(--soft);border-radius:10px;padding:9px 12px}
 .max-hint button{display:block}
+.log-grid button.record-cell{position:relative}
+.log-grid .record-label{position:absolute;top:1px;right:2px;font-size:9px}
+.log-grid button.record-cell{padding-top:11px}
+.history-heading .history-period{margin-left:auto;width:auto;background:var(--bg);color:var(--accent);border:none;min-height:44px;font-weight:600}
+.history-options{display:flex;gap:6px;align-items:center;margin:4px 0}
+.history-options button{background:transparent;color:var(--muted);min-height:44px}
+.log-grid .mini-trend{display:block;color:var(--accent);width:84px;max-width:100%;margin-top:2px}
+.log-grid .rise{color:#62dcad}
+.log-grid .fall{color:var(--danger)}
+:root[data-theme=light] .log-grid .rise{color:#00784d}
 </style></head><body><div id="saveWarning" role="alert" hidden><span></span><button class="secondary" onclick="fullBackup()">JSON sichern</button></div><div class="shell"><aside class="sidebar"><div class="brand"><div class="mark"><svg width="26" height="22" viewBox="0 0 28 24" aria-hidden="true"><path fill="currentColor" d="M0 17 7 3h6L6 17zm7 4L17 1h6L13 21zm9 0 7-14h5l-7 14z"/></svg></div>Trainingslog</div><nav class="nav" id="desktopNav"></nav><div class="local">Lokal gespeichert</div></aside><main class="main" id="main"></main></div><nav class="mobile-nav" id="mobileNav" aria-label="Navigation"></nav><div id="modalRoot"></div><div id="toastRoot" role="status"></div>
 <script>
 'use strict';
@@ -662,10 +672,10 @@ function compactSets(id,sets){
     return `<b>${paired(id)?'2 × ':''}${num(s.kg)} kg</b><small>(${count})</small>`;
   }).join('');
 }
-function historyTable(){
+function historyTable(sessions){
   const records=recordEntries();
   const days=new Set(),byId=new Map();
-  for(const session of sorted()){
+  for(const session of sessions){
     days.add(session.date);
     for(const entry of session.exercises){
       if(!byId.has(entry.id))byId.set(entry.id,new Map());
@@ -674,24 +684,27 @@ function historyTable(){
       dates.get(session.date).push({session,entry});
     }
   }
-  const list=state.exercises.filter(e=>!historyFavorites||e.favorite).sort(libraryOrder);
+  if(!sessions.length)return '';
+  const list=state.exercises.filter(e=>byId.has(e.id)&&(!historyFavorites||e.favorite)).sort(libraryOrder);
   const dates=[...days].filter(d=>!historyFavorites||list.some(e=>byId.get(e.id)?.has(d)));
-  if(!list.length)return '<p>Noch keine Favoriten. Schalte den Filter aus und halte einen Übungsnamen gedrückt, um ihn anzuheften.</p>';
+  if(!list.length)return '<p>Keine Favoriten mit Einträgen. Schalte den Filter aus und halte einen Übungsnamen gedrückt, um ihn anzuheften.</p>';
   const years=new Set(dates.map(d=>d.slice(0,4)));
-  const cell=({session,entry},current=false)=>`<button class="${records.has(entry)?'record-cell':''}" onclick="editEntry('${session.id}','${entry.id}')" title="Eintrag bearbeiten">${records.has(entry)?'<small class="record-label">PR</small>':''}${compactSets(entry.id,entry.sets)}${current?'<small>'+deltaMark(ex(entry.id))+' '+fmt(session.date).slice(0,years.size>1?10:6)+'</small>':''}</button>`;
+  const columns=dates.filter((d,i)=>i>0||list.some(e=>byId.get(e.id)?.get(d)?.length>1));
+  const cell=({session,entry},current=null)=>`<button class="${records.has(entry)?'record-cell':''}" onclick="editEntry('${session.id}','${entry.id}')" title="Eintrag bearbeiten">${records.has(entry)?'<small class="record-label">PR</small>':''}${historySets(entry.id,entry.sets)}${current?'<small>'+deltaMark(current)+' '+fmt(session.date).slice(0,years.size>1?10:6)+'</small>':''}</button>`;
   return `    <div class="log-scroll" id="historyTable"><table class="log-grid" aria-label="Trainingswerte nach Datum">
-    <thead><tr><th>Übung${years.size===1?" · "+dates[0].slice(0,4):""}</th><th>Aktuell</th>${dates.map(d=>`<th>${years.size>1?fmt(d):fmt(d).slice(0,6)}</th>`).join('')}</tr></thead>
+    <thead><tr><th>Übung${years.size===1?" · "+dates[0].slice(0,4):""}</th><th>Aktuell</th>${columns.map(d=>`<th>${years.size>1?fmt(d):fmt(d).slice(0,6)}</th>`).join('')}</tr></thead>
     <tbody>${list.map(e=>{
-      const entries=byId.get(e.id),latest=entries?.values().next().value?.[0];
+      const entries=byId.get(e.id),latest=entries.values().next().value[0];
+      const series=Array.from(entries.values()).slice(0,10).flat().slice(0,10).map(({entry})=>historyValue(e.id,entry.sets));
       return `<tr class="${e.favorite?'pinned':''}"><th scope="row">
-        <button data-lift="${e.id}" aria-label="${esc(e.name)} ${esc(e.equipment)}${e.favorite?', Favorit':''}" onclick="showTrend('${e.id}')">${esc(e.name)}<small>${esc(e.equipment)}</small></button>
-        </th><td>${latest?cell(latest,true):'–'}</td>${dates.map(d=>`<td>${entries?.get(d)?.map(item=>cell(item)).join('')||'–'}</td>`).join('')}</tr>`;
+        <button data-lift="${e.id}" aria-label="${esc(e.name)} ${esc(e.equipment)}${e.favorite?', Favorit':''}" onclick="showTrend('${e.id}')">${esc(e.name)}<small>${esc(e.equipment)}</small>${miniTrend(series)}</button>
+        </th><td>${cell(latest,series)}</td>${columns.map(d=>`<td>${entries?.get(d)?.map(item=>cell(item)).join('')||'–'}</td>`).join('')}</tr>`;
     }).join('')}</tbody></table></div>`;
 }
 function showTrend(id){
   const e=ex(id);
   modal(`<div class="between"><h2>${exerciseLabel(e)}</h2><button class="icon-btn" aria-label="Schliessen" onclick="closeModal()">×</button></div>
-    ${chart(id)}<button class="secondary full" onclick="closeModal();pinExercise('${id}')">${e.favorite?'Aus Favoriten entfernen':'Als Favorit markieren'}</button>`);
+    ${chart(id,false,historyMode)}<button class="secondary full" onclick="closeModal();pinExercise('${id}')">${e.favorite?'Aus Favoriten entfernen':'Als Favorit markieren'}</button>`);
   requestAnimationFrame(drawCharts);
 }
 function pinExercise(id){
@@ -762,7 +775,7 @@ function trendClick(button,mode,index,offset){
   root.innerHTML=strengthBody(root.dataset.id,mode,index,offset);
   root.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true});
 }
-function strengthBody(id,mode=0,index=0,offset=0){
+function strengthBody(id,mode=1,index=0,offset=0){
   const list=logs(id),log=list[index],factor=paired(id)?2:1;
   const metricAt=i=>list[i]?trendMetric(id,list[i].sets,mode):null;
   const value=metricAt(index),prev=metricAt(index+1);
@@ -789,7 +802,7 @@ function strengthBody(id,mode=0,index=0,offset=0){
     if(!a||a.v===null||p.v===null)return '';
     return `<path d="M${a.x} ${y(a.v)} L${p.x} ${y(p.v)} V126 H${a.x}Z" fill="url(#fade-${id})"/><path d="M${a.x} ${y(a.v)} L${p.x} ${y(p.v)}" stroke="white" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
   }).join('');
-  return `<div class="metric-tabs">${['Kraft','Gewicht','Volumen'].map((name,m)=>`<button ${action('m'+m,m,index,start)} aria-pressed="${m===mode}">${name}</button>`).join('')}</div>
+  return `<div class="metric-tabs">${metricOrder.map(m=>`<button ${action('m'+m,m,index,start)} aria-pressed="${m===mode}">${metricLabels[m]}</button>`).join('')}</div>
     <div class="strength-chart">
       <div aria-live="polite">${['Geschätzte Maximalkraft (e1RM)','Höchstes Gewicht','Gesamtvolumen'][mode]}
       <div class="between"><strong>${value===null?'–':format(value)+unit}</strong><small>${delta===null?'':(delta>0?'↗ +':delta<0?'↘ −':'')+format(Math.abs(delta))+' kg zum letzten Mal'}</small></div></div>
@@ -807,8 +820,8 @@ function strengthBody(id,mode=0,index=0,offset=0){
     ${mode===0?'<small>Brzycki · Bester Satz mit 1–12 genauen Wdh. Die Schätzung ist bei hoher Anstrengung am aussagekräftigsten.</small>':mode===2?'<small>Summe aller Sätze mit Gewicht × Wdh. · Keine Berechnung bei Wiederholungsbereichen.</small>':''}
     ${records.size?`<h3>Persönliche Rekorde <small>in${unit}</small></h3><div class="rep-records">${[...records].sort(([a],[b])=>a-b).map(([r,b])=>`<button ${action('r'+r,mode,b.i,b.i-2)}><small>${r} Wdh.</small><b>${num(b.kg)}</b></button>`).join('')}</div>`:''}`;
 }
-function chart(id,compact=false){
-  if(!repsOnly(id)&&logs(id).length)return `<div class="strength" data-id="${id}">${strengthBody(id)}</div>`;
+function chart(id,compact=false,mode=1){
+  if(!repsOnly(id)&&logs(id).length)return `<div class="strength" data-id="${id}">${strengthBody(id,mode)}</div>`;
   const list=logs(id).slice(0,compact?5:10);
   const value=l=>chartValue(id,l.sets,compact);
   if(!list.length)return '<div class="empty">Noch keine Einträge vorhanden.</div>';
@@ -1359,7 +1372,9 @@ function renderLibrary(){
     </article>`;
   }).join('')||'<div class="empty">Keine passenden Übungen gefunden.</div>';
 }
-function sorted(){return [...state.sessions].reverse().sort((a,b)=>b.date.localeCompare(a.date))}function repeat(id){const s=state.sessions.find(s=>s.id===id);if(!s)return;if(state.active&&!confirm('Aktuelles Training durch diese Vorlage ersetzen?'))return;state.active={...newSession(),exercises:s.exercises.map(e=>({id:e.id,sets:e.sets.map(x=>({id:uid(),kg:repsOnly(e.id)?0:x.kg,reps:Number.isInteger(Number(x.reps))?x.reps:'',target:typeof x.reps==='string'&&x.reps.includes('–')?x.reps:'',done:false}))}))};focus=state.active.exercises[0]?.id;save();go('training')}function repeatLast(){if(sorted()[0])repeat(sorted()[0].id)}function toggleHistory(id){expanded.has(id)?expanded.delete(id):expanded.add(id);render()}function deleteSession(id){if(confirm('Dieses Training endgültig löschen?')){state.sessions=state.sessions.filter(s=>s.id!==id);save();render();toast('Training gelöscht')}}function historyPage(){return historyHeader()+demoBanner()+`${historyTable()}<div class="settings"><h2>Einheiten</h2>${sorted().map(s=>`<section class="card session"><div class="between"><div><small>${fmt(s.date)} ${s.demo?'· Demo':''}</small><h2>${s.kind==='single'?exerciseLabel(ex(s.exercises[0]?.id)):esc(s.name||'Training')}</h2><small>${s.kind==='single'?'Einzeleintrag':s.exercises.length+' Übungen'} · ${s.exercises.reduce((t,e)=>t+e.sets.length,0)} Sätze</small></div><button class="icon-btn" onclick="toggleHistory('${s.id}')" aria-expanded="${expanded.has(s.id)}" aria-label="Trainingsdetails vom ${fmt(s.date)}">${expanded.has(s.id)?'−':'+'}</button></div>${expanded.has(s.id)?`<div class="session-details">${s.exercises.map(e=>`<div class="historyline"><span>${exerciseLabel(ex(e.id))}</span><div class="summary-values">${exerciseSummary(e.id,e.sets)}</div></div>${savedGoal(e)}${noteText(e)}<button class="link-btn" onclick="editEntry('${s.id}','${e.id}')">Eintrag bearbeiten</button>`).join('')}<button class="secondary full" onclick="saveTemplate(state.sessions.find(s=>s.id==='${s.id}'))">Als Vorlage speichern</button><button class="secondary full" onclick="repeat('${s.id}')">${s.kind==='single'?'Als Training übernehmen':'Training wiederholen'}</button><button class="link-btn" style="color:var(--danger)" onclick="deleteSession('${s.id}')">Training löschen</button></div>`:''}</section>`).join('')||'<section class="card empty"><strong>Noch keine Trainings</strong><p>Deine abgeschlossenen Einheiten werden hier gespeichert.</p><button class="primary" onclick="go(\'training\');start()">Training starten</button></section>'}</div>`}
+function sorted(){return [...state.sessions].reverse().sort((a,b)=>b.date.localeCompare(a.date))}function repeat(id){const s=state.sessions.find(s=>s.id===id);if(!s)return;if(state.active&&!confirm('Aktuelles Training durch diese Vorlage ersetzen?'))return;state.active={...newSession(),exercises:s.exercises.map(e=>({id:e.id,sets:e.sets.map(x=>({id:uid(),kg:repsOnly(e.id)?0:x.kg,reps:Number.isInteger(Number(x.reps))?x.reps:'',target:typeof x.reps==='string'&&x.reps.includes('–')?x.reps:'',done:false}))}))};focus=state.active.exercises[0]?.id;save();go('training')}function repeatLast(){if(sorted()[0])repeat(sorted()[0].id)}function toggleHistory(id){expanded.has(id)?expanded.delete(id):expanded.add(id);render()}function deleteSession(id){if(confirm('Dieses Training endgültig löschen?')){state.sessions=state.sessions.filter(s=>s.id!==id);save();render();toast('Training gelöscht')}}function historyPage(){
+  const start=historyStart(),sessions=sorted().filter(s=>s.date>=start);
+  return historyHeader()+demoBanner()+`${historyTable(sessions)}<div class="settings"><h2>Einheiten</h2>${sessions.map(s=>`<section class="card session"><div class="between"><div><small>${fmt(s.date)} ${s.demo?'· Demo':''}</small><h2>${s.kind==='single'?exerciseLabel(ex(s.exercises[0]?.id)):esc(s.name||'Training')}</h2><small>${s.kind==='single'?'Einzeleintrag':s.exercises.length+' Übungen'} · ${s.exercises.reduce((t,e)=>t+e.sets.length,0)} Sätze</small></div><button class="icon-btn" onclick="toggleHistory('${s.id}')" aria-expanded="${expanded.has(s.id)}" aria-label="Trainingsdetails vom ${fmt(s.date)}">${expanded.has(s.id)?'−':'+'}</button></div>${expanded.has(s.id)?`<div class="session-details">${s.exercises.map(e=>`<div class="historyline"><span>${exerciseLabel(ex(e.id))}</span><div class="summary-values">${exerciseSummary(e.id,e.sets)}</div></div>${savedGoal(e)}${noteText(e)}<button class="link-btn" onclick="editEntry('${s.id}','${e.id}')">Eintrag bearbeiten</button>`).join('')}<button class="secondary full" onclick="saveTemplate(state.sessions.find(s=>s.id==='${s.id}'))">Als Vorlage speichern</button><button class="secondary full" onclick="repeat('${s.id}')">${s.kind==='single'?'Als Training übernehmen':'Training wiederholen'}</button><button class="link-btn" style="color:var(--danger)" onclick="deleteSession('${s.id}')">Training löschen</button></div>`:''}</section>`).join('')||(historyPeriod?'<section class="card empty">Keine Trainings in diesem Zeitraum.</section>':'<section class="card empty"><strong>Noch keine Trainings</strong><p>Deine abgeschlossenen Einheiten werden hier gespeichert.</p><button class="primary" onclick="go(\'training\');start()">Training starten</button></section>')}</div>`}
 const barWeight=()=>state.barWeight??20;
 const increment=()=>state.increment??2.5;
 function preference(label,key,choices,value){
@@ -1411,19 +1426,66 @@ function exerciseFilters(){
   <select aria-label="Gerät filtern" onchange="deviceFilter=this.value;renderLibrary()"><option value="">Alle Geräte</option>${equipmentTypes.map(t=>`<option ${deviceFilter===t?'selected':''}>${t}</option>`).join('')}</select></div>`;
 }
 function historyHeader(){
-  return `<header class="history-heading"><h1>Trainingsverlauf</h1>
+  return `<header class="history-heading"><h1>Verlauf</h1>
     <button class="history-help" aria-label="Hinweise zum Verlauf" aria-expanded="false" aria-controls="historyHelp" onclick="const help=document.getElementById('historyHelp');help.hidden=!help.hidden;this.setAttribute('aria-expanded',!help.hidden)">
       <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg>
     </button>
-    <button class="history-fav" aria-label="Nur Favoriten" aria-pressed="${historyFavorites}" onclick="historyFavorites=!historyFavorites;render();document.querySelector('.history-fav').focus({preventScroll:true})">Favoriten</button>
+    <select class="history-period" aria-label="Zeitraum" onchange="historyPeriod=(this.selectedIndex+1)%4;render();main.querySelector('.history-period').focus({preventScroll:true})">${['4 Wochen','3 Monate','1 Jahr','Alle'].map((name,i)=>`<option ${(i+1)%4===historyPeriod?'selected':''}>${name}</option>`).join('')}</select>
   </header>
-  <small hidden id="historyHelp">Tippe auf einen Übungsnamen für die Kurve. Halte ihn gedrückt, um die Übung als Favorit zu markieren oder zu entfernen. Tippe auf einen Wert, um ihn zu bearbeiten.</small>`;
+  <div class="metric-tabs">${metricOrder.map(m=>`<button aria-pressed="${historyMode===m}" onclick="switchHistory(${m})">${metricLabels[m]}</button>`).join('')}</div>
+  <div class="history-options"><small>${['Geschätztes 1RM','Höchstgewicht','Gesamtvolumen'][historyMode]} · Sätze × Wdh.</small>
+    <button class="history-fav" aria-label="Nur Favoriten" aria-pressed="${historyFavorites}" onclick="historyFavorites=!historyFavorites;render();document.querySelector('.history-fav').focus({preventScroll:true})">Favoriten</button>
+  </div>
+  <small hidden id="historyHelp">Die Pfeile vergleichen die letzten zwei Einheiten im Zeitraum. Die Minikurven zeigen bis zu zehn Einheiten. PR markiert einen Gewichts- oder Wiederholungsrekord. Bei Kurzhanteln gelten Gewicht und Kraft je Hantel, das Volumen für beide. Übungen ohne Gewicht zeigen Wiederholungen. Tippe auf einen Übungsnamen für die gesamte Kurve. Halte ihn gedrückt, um die Übung als Favorit zu markieren oder zu entfernen. Tippe auf einen Wert, um ihn zu bearbeiten.</small>`;
 }
-function deltaMark(e){
-  const [latest,previous]=logs(e.id);
-  if(!previous)return '';
-  const d=peakValue(e.id,latest.sets)-peakValue(e.id,previous.sets);
-  return `<span class="step" aria-label="${d>0?'Gestiegen':d<0?'Gesunken':'Unverändert'}">${d>0?'↑':d<0?'↓':'→'}</span>`;
+const metricOrder=[1,0,2],metricLabels=['Kraft','Gewicht','Volumen'];
+let historyMode=1,historyPeriod=0;
+function historyStart(){
+  if(!historyPeriod)return '';
+  const d=new Date(day()+'T12:00:00');
+  if(historyPeriod===1)d.setDate(d.getDate()-27);
+  else{
+    const date=d.getDate();
+    d.setMonth(d.getMonth()-(historyPeriod===2?3:12),1);
+    d.setDate(Math.min(date,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));
+  }
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function switchHistory(mode){
+  const {scrollLeft,scrollTop}=document.getElementById('historyTable')||{};
+  historyMode=mode;
+  render();
+  const next=document.getElementById('historyTable');
+  if(next){next.scrollTop=scrollTop||0;next.scrollLeft=scrollLeft||0}
+  main.querySelector('.metric-tabs [aria-pressed=true]').focus({preventScroll:true});
+}
+function historyValue(id,sets){
+  if(repsOnly(id))return peakValue(id,sets);
+  const v=trendMetric(id,sets,historyMode);
+  return v===null?null:v/(historyMode===1&&paired(id)?2:1);
+}
+function historySets(id,sets){
+  if(historyMode===1||repsOnly(id))return compactSets(id,sets);
+  const v=historyValue(id,sets);
+  return '<b>'+(v===null?'–':num(v)+' kg')+'</b>'+groupedSets(sets).map(s=>'<small>('+s.n+' × '+esc(s.reps)+')</small>').join('');
+}
+function deltaMark([a,b]){
+  if(a==null||b==null)return '';
+  const d=Number((a-b).toFixed(2));
+  return `<span class="step ${d>0?'rise':d<0?'fall':''}" aria-label="${d>0?'Gestiegen':d<0?'Gesunken':'Unverändert'}">${d>0?'↗':d<0?'↘':'→'}</span>`;
+}
+function miniTrend(series){
+  const data=series.slice(0,10).reverse(),values=data.filter(v=>v!==null);
+  if(values.length<2)return '';
+  const lo=Math.min(...values),range=Math.max(...values)-lo;
+  let path='',last='',move=true;
+  data.forEach((v,i)=>{
+    if(v===null){move=true;return}
+    last=(3+i*78/(data.length-1))+' '+(range?18-15*(v-lo)/range:10);
+    path+=(move?'M':'L')+last+'h.01';
+    move=false;
+  });
+  return `<svg class="mini-trend" aria-hidden="true" viewBox="0 0 84 21"><path d="${path}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M${last}h.01" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`;
 }
 function render(){queueMicrotask(syncNavigation);applyTheme();indexCache=null;renderNav();main.innerHTML=(view==="settings"||view==="history"?"":backupBanner())+({training,exercises,history:historyPage,settings}[view])();if(view==='history')setupHistoryTable();if(view==='training'&&state.active){setupSetHold();syncNoteIcon();const tab=main.querySelector('.lift-tabs [aria-pressed=true]');if(tab)tab.parentElement.scrollLeft=tab.offsetLeft-(tab.parentElement.clientWidth-tab.offsetWidth)/2;}if(view==='exercises'&&!detail)renderLibrary();requestAnimationFrame(drawCharts);refreshPwaUI()}
 function drawCharts(){const style=getComputedStyle(document.documentElement),ink=key=>style.getPropertyValue("--"+key).trim();document.querySelectorAll('canvas[data-chart]').forEach(c=>{const compact=c.dataset.compact==='true',id=c.dataset.chart;
